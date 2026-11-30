@@ -214,14 +214,16 @@ textarea { resize: vertical; }
           <label class="field">시작<input class="start" type="text" placeholder="0:42" autocomplete="off"></label>
           <label class="field">끝<input class="end" type="text" placeholder="1:22" autocomplete="off"></label>
         </div><p class="help">시작과 끝을 적으면 길이도 계산해요.</p></div></details>
+        <div class="mic-box">
+        <label class="field">마이크 소품<select class="mic"><option value="none">마이크 없이</option><option value="yuan">유안이 가진 마이크 중에서 고르기</option><option value="own">내 마이크 에셋 보내기</option></select></label>
+        <p class="help mic-help" hidden></p>
+        </div>
         <p class="error" role="status"></p>
       </fieldset>
     </template>
     <div class="choices">
       <div id="shoot-fields">
         <label class="field" id="model-box">모델 종류<select id="model"><option value="미정">선택해 주세요</option><option value="Live2D">Live2D (라투디)</option><option>3D</option></select></label>
-        <label class="field">마이크 소품<select id="mic"><option value="none">마이크 없이</option><option value="yuan">유안이 가진 마이크 중에서 고르기</option><option value="own">내 마이크 에셋 보내기</option></select></label>
-        <p class="help" id="mic-help" hidden></p>
       </div>
       <label class="field">포트폴리오 사용<select id="share"><option value="normal">1:1 상담에서만 열람</option><option value="private">완전 비공개</option><option value="public">아트머그 샘플 공개 (2,000원 할인)</option></select></label>
       <label class="field" id="feature-box" hidden>공개할 샘플 1곡<select id="feature"></select></label>
@@ -254,7 +256,7 @@ textarea { resize: vertical; }
     <p>편집이 들어간 주문은 공개 샘플에 동의하면 주문당 2,000원 할인해요. 먼저 올려 주신 뒤에, 고른 한 편만 이 아트머그 페이지에 소개해요.</p>
   </div></details>
   <details class="fold"><summary>결제는 어떻게 해요?</summary><div class="fold-body">
-    <p>문의로 일정을 확인한 뒤 아트머그에서 기본 구성 하나를 골라 주세요. 40초가 넘는 곡만 길이 옵션을 추가해요.</p>
+    <p>문의로 일정을 확인한 뒤 아트머그에서 기본 구성 하나를 골라 주세요. 56초 올인원이라면 ‘길이 추가’에서 올인원을 고르고 수량을 2로 맞춰 주세요.</p>
     <p>샘플 공개 할인은 ‘결제금액 추가 / 합계 금액’에 <strong>-2000</strong>을 넣으면 돼요.</p>
   </div></details>
   <p class="credit">믹스·촬영 유안　/　편집 유안 · Mr. SolLim<br>편집만 맡겨 주시는 경우에는 유안이 작업해요.</p>
@@ -359,11 +361,7 @@ function init() {
     for (const kind of ['all', 'two', 'one']) el(kind + '-box').hidden = kind !== group;
     el('return-box').hidden = group !== 'all' || quantity !== 1;
     el('shoot-fields').hidden = !rate.shot;
-    const mic = el('mic');
-    const micHelp = el('mic-help');
     const micNotes = { none: '', yuan: '문의 때 제가 가진 마이크를 보여드릴게요.', own: '문의하실 때 사용할 마이크 에셋도 같이 보내 주세요.' };
-    micHelp.textContent = rate.shot ? micNotes[mic.value] : '';
-    micHelp.hidden = !micHelp.textContent;
 
     const share = el('share');
     const publicOption = share.querySelector('option[value=public]');
@@ -376,7 +374,8 @@ function init() {
     const inputs = rate.mix ? ['무보정 보컬 WAV', '반주(MR)'] : ['최종 음원'];
     if (rate.shot) {
       inputs.push('구동 가능한 Live2D·3D 모델');
-      if (mic.value === 'own') inputs.push('마이크 에셋');
+      const needsMicFile = cards.slice(0, quantity).some(({ card }) => card.querySelector('.mic').value === 'own');
+      if (needsMicFile) inputs.push('마이크 에셋');
     } else if (rate.edit) inputs.push('촬영본');
     if (rate.edit) inputs.push('사용할 가사');
     const files = inputs.join(' · ');
@@ -401,6 +400,10 @@ function init() {
       const start = field('.start'), end = field('.end'), length = field('.length');
       const range = songRange(start.value, end.value, length.value);
       const name = field('.song-name').value.trim();
+      const mic = field('.mic'), micHelp = field('.mic-help');
+      field('.mic-box').hidden = !rate.shot;
+      micHelp.textContent = rate.shot ? micNotes[mic.value] : '';
+      micHelp.hidden = !micHelp.textContent;
       el('feature').options[index].textContent = number + '번 곡' + (name ? ' · ' + name : '');
       field('.error').textContent = range.error || '';
       start.setAttribute('aria-invalid', String(Boolean(range.error)));
@@ -421,6 +424,7 @@ function init() {
         const units = extraUnits(range.ms);
         if (units) clip += ' · 10초 ' + units + '회 추가';
       }
+      if (rate.shot && quantity > 1) clip += ' / ' + selectedLabel(mic);
       entries.push(number + '. ' + (name || '곡 미정') + ' / ' + clip);
     });
 
@@ -443,7 +447,10 @@ function init() {
 
     const lines = ['[유안 커버 쇼츠 신청서]', '작업 구성　' + (group === 'all' ? '올인원 (믹스 + 촬영 + 편집)' : rate.label), '곡 수　' + quantity + '곡'];
     if (returning) lines.push('단골가　이전에 5곡 이상 완료');
-    if (rate.shot) lines.push('모델 종류　' + el('model').value, '마이크　' + selectedLabel(mic));
+    if (rate.shot) {
+      lines.push('모델 종류　' + el('model').value);
+      if (quantity === 1) lines.push('마이크　' + selectedLabel(cards[0].card.querySelector('.mic')));
+    }
     lines.push('', '[곡과 구간]', ...entries, '', '준비할 파일　' + files,
       '희망 납품일　' + (el('due').value || '협의'), '포트폴리오　' + selectedLabel(share));
     if (release && quantity === 5) lines.push('공개할 샘플　' + selectedLabel(el('feature')));
