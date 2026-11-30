@@ -7,55 +7,257 @@
 <meta name="robots" content="noindex,nofollow">
 <title>올인원 버튜버 커버곡 쇼츠 제작 · 유안</title>
 <style>
-:root{color-scheme:light;--ink:#33252b;--muted:#68565e;--accent:#863f50;--line:#e6d9dc;--soft:#fbf2f3;--paper:#fff;--wash:#f9f6f5;--radius:15px;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);background:var(--paper);font-size:16px}
-*{box-sizing:border-box}body{margin:0}main{max-width:890px;margin:0 auto;padding:clamp(12px,3vw,28px);line-height:1.62;word-break:keep-all;overflow-wrap:anywhere}h1,h2,h3,p,fieldset,dl,dt,dd{margin:0}h1,h2,h3,legend{letter-spacing:-.035em}h1{font-size:clamp(1.65rem,4.2vw,2.45rem);line-height:1.22;margin:.4rem 0 .75rem}h2{font-size:clamp(1.35rem,3vw,1.7rem);line-height:1.3}h3,legend{font-size:1.05rem;line-height:1.45;font-weight:750}a{color:var(--accent)}button,select,input,textarea{font:inherit;color:inherit}button,label,select{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #a3576a;outline-offset:3px}[hidden]{display:none!important}
-.hero{padding:clamp(18px,4vw,32px);background:#faeded;border:1px solid #ecdbdf;border-radius:20px}.by{font-weight:750;color:var(--accent);font-size:.91rem}.hero p:not(.by){max-width:43rem}.hero-nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin-top:17px}.primary,.copy{border:0;border-radius:9px;background:var(--accent);color:white;font-weight:700;text-decoration:none;padding:10px 17px;display:inline-block}.hero-nav .other{font-size:.93rem;font-weight:650;text-underline-offset:3px}
-.section{padding:23px 0;border-bottom:1px solid var(--line)}.section:last-child{border:0;padding-bottom:5px}.section-head{margin-bottom:13px}.section-head p,.help,.subtle{color:var(--muted)}.section-head p{margin-top:5px}.help{font-size:.87rem;margin-top:4px}.field{display:flex;min-width:0;flex-direction:column;gap:3px;font-weight:630;font-size:.91rem}.field small{font-weight:400;color:var(--muted)}input:not([type=radio]):not([type=checkbox]),select,textarea{border:1px solid #cdbbc0;border-radius:8px;background:#fff;width:100%;min-width:0;padding:8px 10px;font-size:1rem;line-height:1.4;color:var(--ink)}select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='m2 3 5 5 5-5' fill='none' stroke='%2370434d' stroke-width='1.7'/%3E%3C/svg%3E") no-repeat right 10px center;padding-right:31px}select:disabled{background-color:var(--wash);color:var(--muted);opacity:1}textarea{resize:vertical}input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:17px;height:17px;flex:0 0 auto}
-.mode-set{padding:0;border:0}.mode-set legend{padding:0;margin-bottom:7px}.mode-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.tab{display:flex;gap:6px;justify-content:center;align-items:center;border:1px solid #d7c3c9;border-radius:10px;padding:10px 4px;cursor:pointer;line-height:1.4;font-weight:680;min-width:0;white-space:nowrap}.tab input{margin:0}.tab:has(input:checked){box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent);background:var(--soft);color:#743649}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px;margin-top:11px}.tick{display:flex;gap:7px;align-items:center;font-size:.93rem;cursor:pointer;margin-top:8px}.tick input{margin:0}.kit{background:var(--wash);border-radius:9px;padding:10px 12px;margin:11px 0 17px;font-size:.91rem}.kit div{display:grid;grid-template-columns:5.3em 1fr;gap:5px}.kit b{color:#79414f}.song{border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:9px 0}.song legend{padding:0 5px;color:#78434f;font-size:.95rem}.song .row{margin-top:6px;grid-template-columns:repeat(auto-fit,minmax(min(100%,102px),1fr))}.error{color:#9d2738;font-size:.89rem;line-height:1.4;margin-top:5px}.error:empty,.status:empty{display:none}.quote{background:var(--soft);border:1px solid #e2c9d0;border-radius:14px;padding:14px 16px;margin-top:15px}.quote-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.quote-total{font-weight:800;font-size:1.57rem;color:#7c3b4a;line-height:1.4}.breakdown{color:var(--muted);font-size:.9rem}.copy{margin-top:10px;width:100%;min-height:43px}.status{margin-top:6px;color:#69414c;font-weight:650}.preview{width:100%;min-height:160px}
-.btn-link{font-weight:650;text-underline-offset:3px}.price-strip,.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:9px;margin-top:11px}.price-card,.type-card{padding:12px 14px;border:1px solid var(--line);border-radius:12px}.price-card strong,.type-card strong{display:block;color:#753e4d}.price-card b{font-size:1.15rem}.price-card span,.type-card span{display:block;font-size:.92rem;color:var(--muted)}.table-box{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.87rem;font-variant-numeric:tabular-nums}th,td{padding:7px 5px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{background:var(--wash);color:#65454f}td:first-child,th:first-child{text-align:left;white-space:normal}details{margin-top:8px}summary{cursor:pointer;color:#73424e;padding:6px 0;font-weight:700}ul{margin:6px 0 0;padding-left:1.2em}li{margin:4px 0}.credit{margin-top:11px;font-size:.88rem;color:var(--muted)}.extra{margin-top:10px}.order-start{scroll-margin-top:10px}
-@media(max-width:480px){main{padding:10px}.hero{padding:17px 14px}.section{padding:18px 0}.price-strip,.types{grid-template-columns:1fr 1fr}.price-card,.type-card{padding:9px 10px}.song{padding:9px}.song .row{grid-template-columns:repeat(2,minmax(0,1fr))}.mode-tabs{gap:4px}.tab{font-size:.93rem}.quote{padding:11px}th,td{padding:5px 3px}}
+:root {
+  color-scheme: light;
+  --ink: #382c36;
+  --muted: #6c5b63;
+  --berry: #a33d59;
+  --dark-berry: #813047;
+  --line: #ead6dc;
+  --pink: #fff1f4;
+  --paper: #fffdfb;
+  font: 100%/1.62 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, dl, dd, fieldset { margin: 0; }
+body { word-break: keep-all; overflow-wrap: anywhere; }
+main { max-width: 610px; margin: 0 auto; padding: 16px clamp(12px, 4vw, 24px) 30px; }
+h1, h2, h3, legend { letter-spacing: -.045em; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.65rem); line-height: 1.15; margin: 9px 0 12px; }
+h2 { font-size: clamp(1.35rem, 4vw, 1.65rem); line-height: 1.3; }
+h3, legend { font-size: 1.03rem; line-height: 1.45; font-weight: 750; }
+a, summary { color: var(--dark-berry); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button, select, label { touch-action: manipulation; }
+button, summary { cursor: pointer; }
+button:disabled { cursor: default; opacity: .55; }
+:focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.hero {
+  position: relative; isolation: isolate; overflow: hidden; padding: clamp(23px, 5vw, 32px);
+  border: 1px solid #ebcbd5; border-radius: 21px 21px 21px 6px;
+  background-color: #fff4f5;
+  background-image: linear-gradient(90deg, #f3d9df66 1px, transparent 1px), linear-gradient(#f3d9df66 1px, transparent 1px);
+  background-size: 21px 21px;
+  box-shadow: 3px 4px 0 #fae5ea;
+}
+.hello { color: var(--dark-berry); font-weight: 750; font-size: .96rem; }
+.hero h1 span, .hero .intro span { display: block; }
+.hero .intro { max-width: 26em; }
+.hero nav { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin-top: 18px; }
+.primary, .copy {
+  display: inline-block; border: 0; border-radius: 12px; text-align: center;
+  background: var(--berry); color: white; padding: 10px 16px; font-weight: 720; text-decoration: none;
+}
+.primary:hover, .copy:hover:enabled { background: var(--dark-berry); }
+.plain { font-weight: 650; text-underline-offset: 3px; font-size: .94rem; }
+/* A small headphones sticker on the corner of the note. */
+.sticker {
+  position: absolute; z-index: -1; pointer-events: none; top: 22px; right: clamp(14px, 4.3vw, 29px);
+  display: grid; place-items: center; width: 71px; height: 71px; border-radius: 49% 53% 44% 53%;
+  background: #fff9dd; border: 3px solid #fff; box-shadow: 0 2px 0 #eac1c9; transform: rotate(9deg);
+}
+.phones { position: relative; width: 35px; height: 33px; border: 4px solid #733d50; border-bottom: 0; border-radius: 24px 24px 8px 8px; transform: rotate(-17deg); }
+.phones::before, .phones::after { content: ""; position: absolute; bottom: -1px; width: 11px; height: 16px; border: 3px solid #733d50; background: #f19ab0; border-radius: 6px; }
+.phones::before { left: -6px; } .phones::after { right: -6px; }
+.section { padding: 24px 0 0; }
+.section > h2, .section-head { margin-bottom: 12px; }
+.help, .subtle, .breakdown, .credit { color: var(--muted); }
+.help, .breakdown, .credit { font-size: .9rem; }
+.help { margin-top: 6px; }
+.shoot-note { padding: 17px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 15px; }
+.shoot-note h2 { font-size: 1.12rem; margin-bottom: 4px; }
+dl.facts { margin: 10px 0 0; }
+.facts > div { display: grid; grid-template-columns: 3.7em 1fr; gap: 8px; margin: 2px 0; font-size: .95rem; }
+.facts dt { color: var(--dark-berry); font-weight: 700; }
+.rates-card { border: 1px solid var(--line); border-radius: 14px; padding: 2px 16px; background: white; }
+.rate-line { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 1px 12px; padding: 11px 0; }
+.rate-line + .rate-line { border-top: 1px dashed var(--line); }
+.rate-line dt { font-weight: 700; }
+.rate-line dd { color: var(--dark-berry); font-weight: 780; font-variant-numeric: tabular-nums; }
+.rate-line small { font-weight: 500; color: var(--muted); font-size: .86rem; }
+.loyalty { border-left: 3px solid #d58399; background: #fff5f7; margin: 12px 0; padding: 11px 14px; border-radius: 2px 12px 12px 2px; }
+.loyalty h3 { color: var(--dark-berry); margin-bottom: 2px; }
+.loyalty p { font-size: .95rem; }
+details.fold, details.compact { margin-top: 7px; border: 1px solid var(--line); border-radius: 11px; background: white; }
+summary { list-style: none; font-weight: 690; position: relative; padding: 10px 36px 10px 13px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 16px; top: 50%; width: 7px; height: 7px; border: solid #aa7082; border-width: 0 1.6px 1.6px 0; transform: translateY(-70%) rotate(45deg); }
+details[open] > summary::after { transform: translateY(-20%) rotate(225deg); }
+.fold-body { padding: 0 13px 12px; }
+.fold-body p + p { margin-top: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: .91rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 3px; text-align: right; border-bottom: 1px solid #f3e6eb; }
+thead th { color: var(--muted); font-size: .87rem; }
+th:first-child { text-align: left; font-weight: 650; }
+tbody tr:last-child > * { border-bottom: 0; }
+.order-card { padding: clamp(14px, 4vw, 20px); border: 1px solid #e4c4cf; border-radius: 18px; background: #fffdfd; }
+#order, #price { scroll-margin-top: 10px; }
+.section-head p { margin-top: 3px; color: var(--muted); }
+.mode-set, .song { padding: 0; border: 0; min-width: 0; }
+.mode-set legend, .song legend { padding: 0; margin-bottom: 6px; }
+.mode-tabs, .song-nav { display: flex; gap: 5px; }
+.tab { position: relative; flex: 1; min-width: 0; padding: 9px 2px; border: 1px solid #dec4ce; border-radius: 10px; font-weight: 700; text-align: center; white-space: nowrap; cursor: pointer; }
+.tab input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.tab:has(input:checked), .song-nav button[aria-pressed="true"] { color: var(--dark-berry); background: #fbe4ec; border-color: #aa526e; box-shadow: inset 0 0 0 1px #aa526e; }
+.tab:has(input:focus-visible) { outline: 3px solid var(--berry); outline-offset: 2px; }
+.field { display: flex; flex-direction: column; min-width: 0; gap: 3px; margin-top: 10px; font-size: .94rem; font-weight: 650; }
+.field input, select, textarea { width: 100%; min-width: 0; padding: 8px 11px; color: var(--ink); border: 1px solid #cdb9c0; border-radius: 9px; background-color: white; font-size: 1rem; font-weight: 450; line-height: 1.45; }
+select {
+  appearance: none; padding-right: 30px;
+  background-image: linear-gradient(45deg, transparent 50%, #8b5b6d 50%), linear-gradient(135deg, #8b5b6d 50%, transparent 50%);
+  background-position: calc(100% - 16px) 52%, calc(100% - 11px) 52%; background-size: 5px 5px; background-repeat: no-repeat;
+}
+select:disabled { background-color: #f8f3f4; color: var(--muted); opacity: 1; }
+textarea { resize: vertical; }
+.tick { display: flex; align-items: flex-start; gap: 7px; margin-top: 8px; font-size: .94rem; cursor: pointer; }
+.tick input { flex: 0 0 auto; width: 18px; height: 18px; margin: .2em 0 0; accent-color: var(--berry); }
+.songs-block, .choices { border-top: 1px dashed var(--line); margin-top: 16px; padding-top: 14px; }
+.song-nav { flex-wrap: wrap; margin: 7px 0 12px; }
+.song-nav button { flex: 1; min-width: 43px; min-height: 39px; padding: 4px 2px; background: white; border: 1px solid #dec4ce; border-radius: 8px; font-weight: 650; }
+.song-nav button.invalid { border: 2px dashed #ae314a; }
+.song legend { color: var(--dark-berry); }
+.song .field:first-of-type { margin-top: 0; }
+.range-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.range-row .field { margin: 4px 0 0; }
+.compact { font-size: .94rem; }
+.error { color: #992939; font-size: .9rem; margin-top: 5px; }
+.error:empty, .status:empty { display: none; }
+.quote { margin-top: 14px; padding: 12px 14px; background: var(--pink); border-radius: 12px; }
+.quote-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 3px 10px; }
+.quote-total { font-weight: 800; font-size: 1.45rem; color: var(--dark-berry); }
+.copy { width: 100%; margin-top: 8px; min-height: 45px; }
+.status { color: var(--dark-berry); margin-top: 5px; font-size: .95rem; }
+.preview { min-height: 160px; }
+.credit { text-align: center; margin-top: 16px; }
+@media (max-width: 380px) {
+  main { padding: 11px 9px 22px; }
+  .hero { padding: 21px 16px; }
+  .sticker { width: 46px; height: 46px; top: 12px; right: 11px; }
+  .phones { scale: .67; }
+  .order-card { padding: 12px; }
+  th, td { padding-inline: 1px; }
+}
 </style>
 </head>
 <body>
 <main>
 <header class="hero">
-<p class="by">안녕하세요! 유안입니다 :)</p>
-<h1>올인원 버튜버 커버곡 쇼츠 제작</h1>
-<p>부르고 싶은 싸비만 녹음해서 반주랑 모델을 보내 주세요.<br>제가 믹스하고, 노래에 입 모양을 맞춰 찍고, 가사 자막까지 넣어 쇼츠 한 편으로 보내드릴게요!</p>
-<nav class="hero-nav" aria-label="페이지 바로가기"><a class="primary" href="#order">견적 보고 신청서 쓰기</a><a class="other" href="#price">가격표 보기</a></nav>
+  <div class="sticker" aria-hidden="true"><i class="phones"></i></div>
+  <p class="hello">안녕하세요! 유안입니다 :)</p>
+  <h1><span>올인원 버튜버</span><span>커버곡 쇼츠 제작</span></h1>
+  <p class="intro"><span>부르고 싶은 한 소절만 녹음해 주세요.</span><span>믹스하고, 모델로 찍고, 가사 자막까지 넣어 드려요!</span></p>
+  <nav aria-label="페이지 바로가기"><a class="primary" href="#order">견적 보고 신청서 쓰기</a><a class="plain" href="#price">가격 먼저 보기</a></nav>
 </header>
-<section class="section" id="price">
-<h2>얼마예요?</h2>
-<div class="price-strip"><div class="price-card"><strong>올인원 1곡</strong><b>고정형 35,000원</b><span>동작형 40,000원</span></div><div class="price-card"><strong>올인원 5곡 묶음</strong><b>고정형 150,000원</b><span>편당 30,000원 · 동작형은 곡당 +5,000원</span></div></div>
-<p class="help">솔로 1인 · 메인 보컬 1트랙 · 40초 기준이에요. 한 곡은 최대 1분까지 가능해요.</p>
-<details><summary>단품·두 가지 조합 가격표</summary><div class="table-box"><table><thead><tr><th scope="col">작업</th><th scope="col">기본 / 고정형</th><th scope="col">동작형</th><th scope="col">10초 연장</th></tr></thead><tbody id="rate-table"></tbody></table></div><p class="help">40초 초과~50초는 1회, 50초 초과~60초는 2회 연장해요. 묶음도 곡별로 계산해요.</p></details>
-<details><summary>다섯 곡을 따로 맡겨도 단골가가 되나요?</summary><ul><li>이 쇼츠 커미션에서 <strong>5곡을 완료하면 6곡째부터</strong> 올인원 한 곡도 고정형 30,000원 / 동작형 35,000원이에요.</li><li>한 가지·두 가지 작업, 5곡 묶음 모두 합산해요. 같은 곡은 한 번만 세요.</li><li>처음부터 5곡 묶음으로 맡기면 바로 편당 30,000원이에요. 같은 모델·자막 스타일로 진행해요.</li></ul></details>
-<div class="types"><div class="type-card"><strong>고정형 촬영</strong><span>한 구도에서 입 모양·눈·표정 위주로 찍어요. 방송에서 한 소절 부른 느낌!</span></div><div class="type-card"><strong>동작형 촬영</strong><span>고개와 상체 움직임, 구도 변화까지 담아요. 후렴에 포인트를 주고 싶다면 이쪽이에요.</span></div></div>
-<p class="help">Live2D·3D 모두 가능해요. 모델에서 지원하는 움직임에 맞춰 촬영해요. 샘플 영상은 준비 중이에요.</p>
+
+<section class="section" aria-labelledby="shoot-title">
+  <div class="shoot-note">
+    <h2 id="shoot-title">촬영은 이런 느낌이에요</h2>
+    <p>방송에서 한 소절 부르듯이,<br>노래에 입 모양이랑 표정을 맞춰 찍어요.</p>
+    <dl class="facts">
+      <div><dt>모델</dt><dd>Live2D(라투디) · 3D</dd></div>
+      <div><dt>사용 앱</dt><dd>VTube Studio · iFacialMocap</dd></div>
+    </dl>
+    <details class="compact"><summary>마이크도 고를 수 있나요?</summary><div class="fold-body"><p>마이크 없이 찍어도 좋아요! 쓰고 싶은 마이크가 있으면 에셋을 보내 주세요.</p><p>제가 가진 마이크 중에서 고르고 싶다면 문의 때 보여드릴게요 :)</p></div></details>
+  </div>
 </section>
-<section class="section order-start" id="order">
-<div class="section-head"><h2>쇼츠 신청서</h2><p>필요한 작업을 골라 주세요. 예상 금액을 확인하고 <strong>신청 내용 복사하기</strong>를 눌러 아트머그 문의에 붙여 넣으면 돼요!</p></div>
-<fieldset class="mode-set"><legend>어디까지 맡길까요?</legend><div class="mode-tabs"><label class="tab"><input type="radio" name="kind" value="all" checked>올인원</label><label class="tab"><input type="radio" name="kind" value="two">2가지만</label><label class="tab"><input type="radio" name="kind" value="one">1가지만</label></div></fieldset>
-<div id="all-box"><label class="field extra">올인원 곡 수<select id="count"><option value="1">1곡</option><option value="5">5곡 묶음 · 같은 모델과 자막 스타일</option></select></label><label class="tick" id="return-box"><input id="returning" type="checkbox">이전에 이 쇼츠 커미션을 5곡 이상 완료했어요.</label></div>
-<label class="field extra" id="two-box" hidden>두 가지 작업<select id="two"><option value="ms">믹스 + 촬영</option><option value="me">믹스 + 편집</option><option value="se">촬영 + 편집</option></select></label>
-<label class="field extra" id="one-box" hidden>한 가지 작업<select id="one"><option value="m">믹스</option><option value="s">촬영</option><option value="e">편집</option></select></label>
-<div class="kit"><div><b>준비물</b><span id="files"></span></div><div><b>받는 파일</b><span id="delivery"></span></div></div>
-<h3>어느 구간을 부르셨나요?</h3><p class="help">시작과 끝을 적으면 길이를 계산해요. 아직 구간을 못 정했다면 완성 길이만 골라 주세요.</p>
-<div id="songs"></div>
-<template id="song-row"><fieldset class="song"><legend></legend><label class="field">곡명 · 원곡 링크<input class="song-name" type="text" placeholder="곡명이나 원곡 주소를 적어 주세요"></label><div class="row"><label class="field">완성 길이<select class="length"><option value="40">40초 이내</option><option value="50">41~50초</option><option value="60">51~60초</option></select></label><label class="field shot-box">촬영 타입<select class="shot"><option value="fixed">고정형</option><option value="motion">동작형</option></select></label><label class="field">시작 (선택)<input class="start" type="text" placeholder="0:42" autocomplete="off"></label><label class="field">끝 (선택)<input class="end" type="text" placeholder="1:22" autocomplete="off"></label></div><p class="error" role="status"></p></fieldset></template>
-<div class="row"><label class="field" id="model-box">모델 종류<select id="model"><option value="미정">선택해 주세요</option><option>Live2D</option><option>3D</option></select></label><label class="field">희망 납품일 (선택)<input id="due" type="date"></label></div>
-<label class="field extra">포트폴리오 사용<select id="share"><option value="normal">공개 없이 1:1 상담에서만 열람</option><option value="private">완전 비공개</option><option value="public">아트머그 샘플 공개에 동의 · 2,000원 할인</option></select></label>
-<label class="field extra" id="feature-box" hidden>공개할 샘플 1곡<select id="feature"></select></label>
-<label class="field extra">요청 사항 (선택)<textarea id="note" rows="2" placeholder="원하는 표정이나 자막 색, 꼭 살리고 싶은 부분이 있으면 적어 주세요."></textarea></label>
-<div class="quote"><div class="quote-top"><b>예상 견적</b><output class="quote-total" id="total" aria-live="polite">35,000원</output></div><p class="breakdown" id="breakdown"></p></div>
-<button class="copy" id="copy" type="button">신청 내용 복사하기</button><p class="status" id="status" role="status"></p>
-<details id="preview-box"><summary>복사될 내용 보기</summary><textarea class="preview" id="preview" aria-label="복사될 신청서" rows="8" readonly></textarea></details>
-<p class="help">파일은 아트머그 문의에 따로 첨부해 주세요. 작업 가능 여부와 일정을 확인한 뒤 결제해 주시면 돼요.</p>
+
+<section class="section" id="price" aria-labelledby="price-title">
+  <h2 id="price-title">얼마예요?</h2>
+  <dl class="rates-card">
+    <div class="rate-line"><dt>올인원 1곡</dt><dd>35,000원</dd></div>
+    <div class="rate-line"><dt>올인원 5곡 묶음</dt><dd>150,000원 <small>(곡당 30,000원)</small></dd></div>
+  </dl>
+  <p class="help">솔로 1인 · 메인 보컬 1트랙 · 곡당 40초 이내<br>5곡 묶음은 같은 모델과 자막 스타일로 진행해요.</p>
+  <aside class="loyalty"><h3>맡기신 곡이 5곡 쌓이면?</h3>
+    <p>이 쇼츠 커미션에서 5곡을 완료하면 <strong>6곡째부터</strong> 단골가예요. 그때부터는 올인원 한 곡만 맡겨도 <strong>30,000원!</strong></p>
+    <p class="help">믹스만, 촬영만 맡긴 곡도 합산해요. 같은 곡은 한 번만 세요.</p>
+  </aside>
+  <details class="fold"><summary>두 가지 작업 가격</summary><div class="fold-body"><table aria-label="두 가지 작업 가격"><thead><tr><th scope="col">작업</th><th scope="col">40초 이내</th><th scope="col">10초당</th></tr></thead><tbody id="two-rates"></tbody></table></div></details>
+  <details class="fold"><summary>한 가지 작업 가격</summary><div class="fold-body"><table aria-label="한 가지 작업 가격"><thead><tr><th scope="col">작업</th><th scope="col">40초 이내</th><th scope="col">10초당</th></tr></thead><tbody id="one-rates"></tbody></table></div></details>
+  <details class="fold"><summary>40초가 넘으면 얼마예요?</summary><div class="fold-body">
+    <p>기본 40초에 <strong>10초씩, 최대 60초</strong>까지 추가할 수 있어요. 올인원은 10초당 5,000원이에요.</p>
+    <dl class="rates-card">
+      <div class="rate-line"><dt>40초 초과 ~ 50초</dt><dd>10초 1회 추가</dd></div>
+      <div class="rate-line"><dt>50초 초과 ~ 60초</dt><dd>10초 2회 추가</dd></div>
+    </dl><p class="help">5곡 묶음도 길이는 곡마다 따로 계산해요.</p>
+  </div></details>
 </section>
-<section class="section"><h2>맡기기 전에</h2>
-<ul><li><strong>믹스</strong> 기본 튠·믹스·마스터링까지 해요. 무보정 보컬 WAV와 반주는 같은 지점부터 뽑아 주세요.</li><li><strong>촬영·편집</strong> 노래에 입 모양을 맞추고, 편집에는 컷 정리·기본 가사 자막 한 스타일·가벼운 줌이 들어가요. 완성 쇼츠는 1080 × 1920 세로 MP4예요.</li><li><strong>일정·수정</strong> 1곡은 작업 시작 후 7일, 5곡 묶음은 곡별로 일정을 정해요. 간단 수정 1회 포함! 오탈자와 싱크 오류는 횟수에 넣지 않고 고쳐요. 재녹음·재촬영은 비용부터 안내드려요.</li><li><strong>업로드</strong> 본인 채널 수익 창출 커버 쇼츠 OK! 유안·솔림 크레딧은 생략하셔도 돼요.</li><li><strong>샘플 공개</strong> 편집이 포함된 주문에서 고를 수 있어요. 먼저 올려 주신 뒤, 미리 정한 한 편만 이 아트머그 페이지에 소개해요. 주문당 2,000원을 할인해요.</li></ul>
-<p class="help">결제할 땐 아트머그 가격 옵션에서 기본 구성 하나를 골라 주세요. 공개 샘플 할인은 ‘결제금액 추가 / 합계 금액’에 -2000을 넣으면 돼요.</p>
-<p class="credit">믹스·촬영 유안　/　영상 편집 유안 · Mr. SolLim (편집 단독은 유안)</p>
+
+<section class="section" id="order" aria-labelledby="order-title">
+  <div class="section-head"><h2 id="order-title">쇼츠 신청서</h2><p>작업을 고르면 바로 견적이 나와요.</p></div>
+  <div class="order-card">
+    <fieldset class="mode-set"><legend>어디까지 맡길까요?</legend>
+      <div class="mode-tabs">
+        <label class="tab"><input type="radio" name="kind" value="all" checked>올인원</label>
+        <label class="tab"><input type="radio" name="kind" value="two">2가지만</label>
+        <label class="tab"><input type="radio" name="kind" value="one">1가지만</label>
+      </div>
+    </fieldset>
+    <div id="all-box"><label class="field">올인원 곡 수<select id="count"><option value="1">1곡</option><option value="5">5곡 묶음</option></select></label>
+      <label class="tick" id="return-box"><input id="returning" type="checkbox">이전에 이 쇼츠 커미션에서 5곡 이상 완료했어요.</label>
+    </div>
+    <label class="field" id="two-box" hidden>두 가지 작업<select id="two"><option value="ms">믹스 + 촬영</option><option value="me">믹스 + 편집</option><option value="se">촬영 + 편집</option></select></label>
+    <label class="field" id="one-box" hidden>한 가지 작업<select id="one"><option value="m">믹스</option><option value="s">촬영</option><option value="e">편집</option></select></label>
+    <div class="songs-block">
+      <div class="song-nav" id="song-nav" role="group" aria-label="입력할 곡 선택" hidden></div>
+      <div id="songs"></div>
+    </div>
+    <template id="song-row">
+      <fieldset class="song">
+        <legend>곡 정보</legend>
+        <label class="field">곡명 · 원곡 링크<input class="song-name" type="text" placeholder="곡명이나 원곡 주소"></label>
+        <label class="field">완성 길이<select class="length"><option value="40">기본 · 40초 이내</option><option value="50">50초 이내 · 10초 1회 추가</option><option value="60">60초 이내 · 10초 2회 추가</option></select></label>
+        <details class="compact clip"><summary>원곡에서 부른 구간 적기</summary><div class="fold-body"><div class="range-row">
+          <label class="field">시작<input class="start" type="text" placeholder="0:42" autocomplete="off"></label>
+          <label class="field">끝<input class="end" type="text" placeholder="1:22" autocomplete="off"></label>
+        </div><p class="help">시작과 끝을 적으면 길이도 계산해요.</p></div></details>
+        <p class="error" role="status"></p>
+      </fieldset>
+    </template>
+    <div class="choices">
+      <div id="shoot-fields">
+        <label class="field" id="model-box">모델 종류<select id="model"><option value="미정">선택해 주세요</option><option value="Live2D">Live2D (라투디)</option><option>3D</option></select></label>
+        <label class="field">마이크 소품<select id="mic"><option value="none">마이크 없이</option><option value="yuan">유안이 가진 마이크 중에서 고르기</option><option value="own">내 마이크 에셋 보내기</option></select></label>
+        <p class="help" id="mic-help" hidden></p>
+      </div>
+      <label class="field">포트폴리오 사용<select id="share"><option value="normal">1:1 상담에서만 열람</option><option value="private">완전 비공개</option><option value="public">아트머그 샘플 공개 (2,000원 할인)</option></select></label>
+      <label class="field" id="feature-box" hidden>공개할 샘플 1곡<select id="feature"></select></label>
+      <details class="compact"><summary>희망 납품일 · 요청 사항 적기</summary><div class="fold-body">
+        <label class="field">희망 납품일 (선택)<input id="due" type="date"></label>
+        <label class="field">요청 사항 (선택)<textarea id="note" rows="2" placeholder="원하는 분위기나 자막 색이 있나요?"></textarea></label>
+      </div></details>
+      <details class="compact"><summary>이 구성의 준비물 · 받는 파일</summary><div class="fold-body"><dl class="facts"><div><dt>준비물</dt><dd id="files"></dd></div><div><dt>완성본</dt><dd id="delivery"></dd></div></dl></div></details>
+    </div>
+    <div class="quote"><div class="quote-top"><b>예상 견적</b><output class="quote-total" id="total" aria-live="polite">35,000원</output></div><p class="breakdown" id="breakdown"></p></div>
+    <button class="copy" id="copy" type="button">신청 내용 복사하기</button><p class="status" id="status" role="status"></p>
+    <p class="help">복사한 신청서와 파일을 아트머그 문의로 보내 주세요.</p>
+    <details class="compact" id="preview-box"><summary>복사될 내용 보기</summary><div class="fold-body"><textarea class="preview" id="preview" aria-label="복사될 신청서" rows="8" readonly></textarea></div></details>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="faq-title"><h2 id="faq-title">맡기기 전에</h2>
+  <details class="fold"><summary>믹스·촬영·편집은 어디까지 해 주나요?</summary><div class="fold-body">
+    <p><strong>믹스</strong>　기본 튠부터 믹스·마스터링까지 해요. 무보정 보컬 WAV와 반주는 같은 지점부터 뽑아 주세요.</p>
+    <p><strong>촬영</strong>　모델에 맞춰 노래하는 모습을 찍어요. 촬영 샘플은 준비 중이에요.</p>
+    <p><strong>편집</strong>　컷 정리, 가사 자막 한 스타일, 가벼운 줌을 넣어요. 쇼츠는 1080 × 1920 세로 MP4로 보내요.</p>
+  </div></details>
+  <details class="fold"><summary>얼마나 걸리나요? 수정도 되나요?</summary><div class="fold-body">
+    <p>1곡은 작업 시작 후 7일, 5곡 묶음은 곡마다 일정을 정해요.</p>
+    <p>간단 수정은 1회! 오탈자나 싱크가 어긋난 부분은 횟수에 넣지 않고 고쳐요. 재녹음·재촬영은 비용부터 안내드려요.</p>
+  </div></details>
+  <details class="fold"><summary>크레딧과 샘플 공개는 어떻게 하나요?</summary><div class="fold-body">
+    <p>본인 채널에 수익 창출 커버 쇼츠로 올리셔도 돼요. 유안·솔림 크레딧은 생략 OK!</p>
+    <p>기본은 1:1 상담에서만 보여드려요. 완전 비공개도 추가금 없이 고를 수 있어요.</p>
+    <p>편집이 들어간 주문은 공개 샘플에 동의하면 주문당 2,000원 할인해요. 먼저 올려 주신 뒤에, 고른 한 편만 이 아트머그 페이지에 소개해요.</p>
+  </div></details>
+  <details class="fold"><summary>결제는 어떻게 해요?</summary><div class="fold-body">
+    <p>문의로 일정을 확인한 뒤 아트머그에서 기본 구성 하나를 골라 주세요. 40초가 넘는 곡만 길이 옵션을 추가해요.</p>
+    <p>샘플 공개 할인은 ‘결제금액 추가 / 합계 금액’에 <strong>-2000</strong>을 넣으면 돼요.</p>
+  </div></details>
+  <p class="credit">믹스·촬영 유안　/　편집 유안 · Mr. SolLim<br>편집만 맡겨 주시는 경우에는 유안이 작업해요.</p>
 </section>
 </main>
 <script>
@@ -69,8 +271,8 @@ const rates = {
   s: { label: '촬영', base: 10000, step: 1500, mix: false, shot: true, edit: false },
   e: { label: '편집', base: 16000, step: 2000, mix: false, shot: false, edit: true }
 };
-const prices = { bundle: 150000, returning: 30000, motion: 5000, sample: 2000 };
-const won = n => n.toLocaleString('ko-KR') + '원';
+const prices = { bundle: 150000, returning: 30000, sample: 2000 };
+const won = amount => amount.toLocaleString('ko-KR') + '원';
 
 function timeMs(value) {
   const input = value.trim();
@@ -92,121 +294,163 @@ function songRange(start, end, band) {
   return { ms, band: ms <= 40000 ? '40' : ms <= 50000 ? '50' : '60', exact: true };
 }
 
-function quote(key, songs, returning, release) {
+function extraUnits(ms) {
+  return Math.max(0, Math.ceil((ms - 40000) / 10000));
+}
+
+function quote(key, durations, returning, release) {
   const rate = rates[key];
-  const bundle = key === 'all' && songs.length === 5;
-  const loyalty = key === 'all' && songs.length === 1 && returning;
+  const bundle = key === 'all' && durations.length === 5;
+  const loyalty = key === 'all' && durations.length === 1 && returning;
   const base = bundle ? prices.bundle : loyalty ? prices.returning : rate.base;
-  const motion = rate.shot ? songs.filter(s => s.motion).length * prices.motion : 0;
-  const extension = songs.reduce((sum, s) => sum + Math.max(0, Math.ceil((s.ms - 40000) / 10000)) * rate.step, 0);
+  const units = durations.reduce((sum, ms) => sum + extraUnits(ms), 0);
+  const extra = units * rate.step;
   const discount = rate.edit && release ? prices.sample : 0;
-  return { base, motion, extension, discount, total: base + motion + extension - discount };
+  return { base, units, extra, discount, total: base + extra - discount };
+}
+
+function showRates(table, keys) {
+  for (const key of keys) {
+    const rate = rates[key];
+    const row = table.insertRow();
+    const name = document.createElement('th');
+    name.scope = 'row';
+    name.textContent = rate.label;
+    row.appendChild(name);
+    row.insertCell().textContent = won(rate.base);
+    row.insertCell().textContent = '+' + won(rate.step);
+  }
 }
 
 function init() {
   const el = id => document.getElementById(id);
-  const optionText = select => select.options[select.selectedIndex].textContent;
-  const root = el('order'), cards = [];
-  for (let i = 0; i < 5; i++) {
-    const node = el('song-row').content.firstElementChild.cloneNode(true);
-    node.querySelector('legend').textContent = (i + 1) + '번째 곡';
-    node.hidden = i !== 0;
-    el('songs').appendChild(node);
-    cards.push(node);
-    el('feature').add(new Option((i + 1) + '번째 곡', String(i + 1)));
+  const selectedLabel = select => select.selectedOptions[0].textContent;
+  const root = el('order');
+  const cards = [];
+  let activeSong = 0;
+
+  showRates(el('two-rates'), ['ms', 'me', 'se']);
+  showRates(el('one-rates'), ['m', 's', 'e']);
+  for (let index = 0; index < 5; index++) {
+    const number = index + 1;
+    const card = el('song-row').content.firstElementChild.cloneNode(true);
+    card.id = 'song-' + number;
+    card.hidden = index > 0;
+    el('songs').appendChild(card);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = number + '번 곡';
+    button.setAttribute('aria-controls', card.id);
+    button.addEventListener('click', () => {
+      activeSong = index;
+      render();
+    });
+    el('song-nav').appendChild(button);
+    cards.push({ card, button });
+    el('feature').add(new Option(number + '번 곡', String(number)));
   }
-  const table = el('rate-table');
-  const rows = [
-    ['올인원 1곡', rates.all.base, true, rates.all.step],
-    ['올인원 5곡', prices.bundle, 5, rates.all.step],
-    ['단골 올인원 1곡', prices.returning, true, rates.all.step],
-    ...Object.values(rates).slice(1).map(r => [r.label, r.base, r.shot, r.step])
-  ];
-  rows.forEach(([label, base, shot, step]) => {
-    const tr = table.insertRow();
-    [label, won(base), shot ? won(base + Number(shot) * prices.motion) : '—', '+' + won(step)]
-      .forEach(text => tr.insertCell().textContent = text);
-  });
 
   function render() {
     const group = root.querySelector('input[name=kind]:checked').value;
     const key = group === 'all' ? 'all' : el(group).value;
-    const r = rates[key], isAll = key === 'all';
-    const quantity = isAll ? Number(el('count').value) : 1;
-    const returning = isAll && quantity === 1 && el('returning').checked;
-    ['all', 'two', 'one'].forEach(k => el(k + '-box').hidden = k !== group);
-    el('return-box').hidden = !isAll || quantity !== 1;
-    el('model-box').hidden = !r.shot;
+    const rate = rates[key];
+    const quantity = group === 'all' ? Number(el('count').value) : 1;
+    const returning = group === 'all' && quantity === 1 && el('returning').checked;
+    for (const kind of ['all', 'two', 'one']) el(kind + '-box').hidden = kind !== group;
+    el('return-box').hidden = group !== 'all' || quantity !== 1;
+    el('shoot-fields').hidden = !rate.shot;
+    const mic = el('mic');
+    const micHelp = el('mic-help');
+    const micNotes = { none: '', yuan: '문의 때 제가 가진 마이크를 보여드릴게요.', own: '문의하실 때 사용할 마이크 에셋도 같이 보내 주세요.' };
+    micHelp.textContent = rate.shot ? micNotes[mic.value] : '';
+    micHelp.hidden = !micHelp.textContent;
+
     const share = el('share');
     const publicOption = share.querySelector('option[value=public]');
-    publicOption.hidden = !r.edit;
-    publicOption.disabled = !r.edit;
-    if (!r.edit && share.value === 'public') share.value = 'normal';
-    const release = r.edit && share.value === 'public';
-    el('feature-box').hidden = !(release && quantity === 5);
+    publicOption.hidden = !rate.edit;
+    publicOption.disabled = !rate.edit;
+    if (!rate.edit && share.value === 'public') share.value = 'normal';
+    const release = rate.edit && share.value === 'public';
+    el('feature-box').hidden = !release || quantity !== 5;
 
-    const inputs = r.mix ? ['무보정 보컬 WAV', '반주(MR)'] : ['최종 음원'];
-    if (r.shot) inputs.push('구동 가능한 Live2D·3D 모델');
-    else if (r.edit) inputs.push('촬영본');
-    if (r.edit) inputs.push('사용할 가사');
+    const inputs = rate.mix ? ['무보정 보컬 WAV', '반주(MR)'] : ['최종 음원'];
+    if (rate.shot) {
+      inputs.push('구동 가능한 Live2D·3D 모델');
+      if (mic.value === 'own') inputs.push('마이크 에셋');
+    } else if (rate.edit) inputs.push('촬영본');
+    if (rate.edit) inputs.push('사용할 가사');
     const files = inputs.join(' · ');
     el('files').textContent = files;
-    const outputs = r.mix ? ['믹스 WAV'] : [];
-    if (r.edit) outputs.push('세로 쇼츠 MP4');
-    else if (r.shot) outputs.push('무자막 촬영본 MP4');
+    const outputs = rate.mix ? ['믹스 WAV'] : [];
+    if (rate.edit) outputs.push('세로 쇼츠 MP4');
+    else if (rate.shot) outputs.push('무자막 촬영본 MP4');
     el('delivery').textContent = outputs.join(' · ');
 
-    const songs = [];
+    const durations = [];
     const entries = [];
-    let valid = true;
-    cards.forEach((card, i) => {
-      card.hidden = i >= quantity;
-      if (card.hidden) return;
-      const get = selector => card.querySelector(selector);
-      get('.shot-box').hidden = !r.shot;
-      const a = get('.start'), b = get('.end'), length = get('.length');
-      const range = songRange(a.value, b.value, length.value);
-      get('.error').textContent = range.error || '';
-      a.setAttribute('aria-invalid', String(Boolean(range.error)));
-      b.setAttribute('aria-invalid', String(Boolean(range.error)));
+    const invalidSongs = [];
+    if (quantity === 1) activeSong = 0;
+    el('song-nav').hidden = quantity === 1;
+    cards.forEach(({ card, button }, index) => {
+      const number = index + 1;
+      card.hidden = index !== activeSong || index >= quantity;
+      button.setAttribute('aria-pressed', String(index === activeSong));
+      if (index >= quantity) return;
+      const field = selector => card.querySelector(selector);
+      field('legend').textContent = quantity === 1 ? '곡 정보' : number + '번 곡 정보';
+      const start = field('.start'), end = field('.end'), length = field('.length');
+      const range = songRange(start.value, end.value, length.value);
+      const name = field('.song-name').value.trim();
+      el('feature').options[index].textContent = number + '번 곡' + (name ? ' · ' + name : '');
+      field('.error').textContent = range.error || '';
+      start.setAttribute('aria-invalid', String(Boolean(range.error)));
+      end.setAttribute('aria-invalid', String(Boolean(range.error)));
+      button.classList.toggle('invalid', Boolean(range.error));
+      button.setAttribute('aria-label', number + '번 곡' + (range.error ? ' · 구간 확인' : ''));
       length.disabled = Boolean(range.exact);
-      if (range.error) { valid = false; return; }
+      field('.clip summary').textContent = range.exact ? '부른 구간 · ' + start.value.trim() + ' ~ ' + end.value.trim() : '원곡에서 부른 구간 적기';
+      if (range.error) {
+        invalidSongs.push(number + '번 곡');
+        return;
+      }
       length.value = range.band;
-      const motion = r.shot && get('.shot').value === 'motion';
-      songs.push({ ms: range.ms, motion });
-      const clip = range.exact ? a.value.trim() + ' ~ ' + b.value.trim() + ' (' + range.ms / 1000 + '초)' : optionText(length) + ' · 구간 미정';
-      entries.push((i + 1) + '. ' + (get('.song-name').value.trim() || '곡 미정') + ' / ' + clip +
-        (r.shot ? ' / ' + (motion ? '동작형' : '고정형') : ''));
+      durations.push(range.ms);
+      let clip = selectedLabel(length) + ' · 구간 미정';
+      if (range.exact) {
+        clip = start.value.trim() + ' ~ ' + end.value.trim() + ' (' + range.ms / 1000 + '초)';
+        const units = extraUnits(range.ms);
+        if (units) clip += ' · 10초 ' + units + '회 추가';
+      }
+      entries.push(number + '. ' + (name || '곡 미정') + ' / ' + clip);
     });
-    el('copy').disabled = !valid;
+
+    el('copy').disabled = invalidSongs.length > 0;
     el('status').textContent = '';
-    if (!valid) {
-      el('total').textContent = '구간을 확인해 주세요';
-      el('breakdown').textContent = '시작과 끝을 확인하면 견적이 다시 표시돼요.';
+    if (invalidSongs.length) {
+      el('total').textContent = '구간 확인';
+      el('breakdown').textContent = (quantity === 1 ? '곡의' : invalidSongs.join(', ') + '의') + ' 시작과 끝을 확인해 주세요.';
       el('preview').value = '';
       return;
     }
-    const q = quote(key, songs, returning, release);
-    const title = isAll ? (quantity === 5 ? '올인원 5곡 묶음' : returning ? '단골 올인원 1곡' : '올인원 1곡') : r.label;
+
+    const q = quote(key, durations, returning, release);
+    const title = group !== 'all' ? rate.label : quantity === 5 ? '올인원 5곡 묶음' : returning ? '6곡째부터 올인원 1곡' : '올인원 1곡';
     const items = [title + ' ' + won(q.base)];
-    if (q.motion) items.push('동작형 +' + won(q.motion));
-    if (q.extension) items.push('길이 연장 +' + won(q.extension));
+    if (q.units) items.push((quantity === 5 ? '곡별 합산 ' : '') + '10초 ' + q.units + '회 추가 +' + won(q.extra));
     if (q.discount) items.push('샘플 공개 −' + won(q.discount));
     el('total').textContent = won(q.total);
     el('breakdown').textContent = items.join(' · ');
-    const lines = ['[유안 커버 쇼츠 신청서]', '작업 구성　' + (isAll ? '올인원 (믹스 + 촬영 + 편집)' : r.label), '곡 수　' + quantity + '곡'];
-    if (returning) lines.push('단골 할인　기존 쇼츠 5곡 이상 완료');
-    if (r.shot) lines.push('모델 종류　' + el('model').value);
+
+    const lines = ['[유안 커버 쇼츠 신청서]', '작업 구성　' + (group === 'all' ? '올인원 (믹스 + 촬영 + 편집)' : rate.label), '곡 수　' + quantity + '곡'];
+    if (returning) lines.push('단골가　이전에 5곡 이상 완료');
+    if (rate.shot) lines.push('모델 종류　' + el('model').value, '마이크　' + selectedLabel(mic));
     lines.push('', '[곡과 구간]', ...entries, '', '준비할 파일　' + files,
-      '희망 납품일　' + (el('due').value || '협의'), '포트폴리오　' + optionText(share));
-    if (release && quantity === 5) {
-      const idx = Number(el('feature').value) - 1;
-      const song = cards[idx].querySelector('.song-name').value.trim();
-      lines.push('공개할 샘플　' + (idx + 1) + '번째 곡' + (song ? ' · ' + song : ''));
-    }
+      '희망 납품일　' + (el('due').value || '협의'), '포트폴리오　' + selectedLabel(share));
+    if (release && quantity === 5) lines.push('공개할 샘플　' + selectedLabel(el('feature')));
     lines.push('요청 사항　' + (el('note').value.trim() || '없음'), '', '예상 견적　' + won(q.total), items.join(' / '));
     el('preview').value = lines.join('\n');
   }
+
   root.addEventListener('input', render);
   root.addEventListener('change', render);
   el('copy').addEventListener('click', async () => {
@@ -218,11 +462,13 @@ function init() {
     }
     if (!copied) {
       const details = el('preview-box'), wasOpen = details.open, input = el('preview');
-      details.open = true; input.focus(); input.select();
+      details.open = true;
+      input.focus();
+      input.select();
       try { copied = document.execCommand('copy'); } catch {}
       if (copied) { details.open = wasOpen; el('copy').focus(); }
     }
-    el('status').textContent = copied ? '복사했어요! 아트머그 문의하기에 붙여 넣어 주세요.' : '신청 내용을 선택해 두었어요. 복사를 누르거나 Ctrl+C / ⌘C를 눌러 주세요.';
+    el('status').textContent = copied ? '복사했어요! 아트머그 문의에 붙여 넣어 주세요.' : '신청 내용을 선택해 두었어요. 복사를 누르거나 Ctrl+C / ⌘C를 눌러 주세요.';
   });
   render();
   syncEmbed();
