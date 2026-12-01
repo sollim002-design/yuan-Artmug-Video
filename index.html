@@ -655,6 +655,15 @@ function syncEmbed() {
     link, section: document.getElementById(link.hash.slice(1))
   }));
   let parentOrigin;
+  let hostScroll = false;
+  for (const { link, section } of links) {
+    link.addEventListener('click', event => {
+      if (!hostScroll || event.defaultPrevented || event.button !== 0 ||
+          event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      window.parent.postMessage({ type: 'yuan-shorts-jump', section: section.id }, parentOrigin);
+    });
+  }
   try { parentOrigin = new URL(document.referrer).origin; } catch {}
   let queued = false;
   function measure() {
@@ -679,6 +688,8 @@ function syncEmbed() {
       let page;
       try { page = new URL(data.page); } catch { return; }
       if (page.origin !== event.origin || page.searchParams.get('channel') !== 'view') return;
+      parentOrigin = event.origin;
+      hostScroll = data.jump === true;
       for (const { link, section } of links) {
         page.hash = 'yuan-shorts-' + section.id;
         if (link.href !== page.href) link.href = page.href;
