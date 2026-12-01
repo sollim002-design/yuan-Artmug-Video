@@ -64,8 +64,8 @@ button:disabled { cursor: default; opacity: .55; }
 .phones::before { left: -6px; } .phones::after { right: -6px; }
 .section { padding: 24px 0 0; }
 .section > h2, .section-head { margin-bottom: 12px; }
-.help, .subtle, .breakdown, .credit { color: var(--muted); }
-.help, .breakdown, .credit { font-size: .9rem; }
+.help, .subtle, .breakdown { color: var(--muted); }
+.help, .breakdown { font-size: .9rem; }
 .help { margin-top: 6px; }
 .shoot-note { padding: 17px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 15px; }
 .shoot-note h2 { font-size: 1.12rem; margin-bottom: 4px; }
@@ -77,7 +77,6 @@ dl.facts { margin: 10px 0 0; }
 .rate-line + .rate-line { border-top: 1px dashed var(--line); }
 .rate-line dt { font-weight: 700; }
 .rate-line dd { color: var(--dark-berry); font-weight: 780; font-variant-numeric: tabular-nums; }
-.rate-line small { font-weight: 500; color: var(--muted); font-size: .86rem; }
 .loyalty { border-left: 3px solid #d58399; background: #fff5f7; margin: 12px 0; padding: 11px 14px; border-radius: 2px 12px 12px 2px; }
 .loyalty h3 { color: var(--dark-berry); margin-bottom: 2px; }
 .loyalty p { font-size: .95rem; }
@@ -146,7 +145,10 @@ label.mic-card, .mic-later { cursor: pointer; }
 .mic-name { color: var(--dark-berry); text-align: center; line-height: 1.45; font-size: .85rem; font-weight: 700; }
 .mic-later { grid-column: 1 / -1; display: flex; align-items: center; gap: 7px; padding: 6px 0; font-size: .9rem; }
 .mic-later input { width: 17px; height: 17px; margin: 0; accent-color: var(--berry); }
-.credit { text-align: center; margin-top: 16px; }
+.pending-choice { margin: 0 0 6px; }
+.song-hint { margin: 0 0 9px; }
+.combinations .tab, #model-box .tab { white-space: normal; align-content: center; }
+.counts .tab { font-variant-numeric: tabular-nums; }
 @media (max-width: 380px) {
   main { padding: 11px 9px 22px; }
   .hero { padding: 21px 16px; }
@@ -164,19 +166,20 @@ label.mic-card, .mic-later { cursor: pointer; }
   <p class="hello">안녕하세요! 유안입니다 :)</p>
   <h1><span>올인원 버튜버</span><span>커버곡 쇼츠 제작</span></h1>
   <p class="intro"><span>부르고 싶은 한 소절만 녹음해 주세요.</span><span>믹스하고, 모델로 찍고, 가사 자막까지 넣어 드려요!</span></p>
-  <nav aria-label="페이지 바로가기"><a class="primary" href="#order">견적 보고 신청서 쓰기</a><a class="plain" href="#price">가격 먼저 보기</a></nav>
+  <nav aria-label="페이지 바로가기"><a class="primary" href="#order">견적 보고 신청 양식 쓰기</a><a class="plain" href="#price">가격 먼저 보기</a></nav>
 </header>
 
 <section class="section" aria-labelledby="shoot-title">
   <div class="shoot-note">
     <h2 id="shoot-title">촬영은 이런 느낌이에요</h2>
     <p>방송에서 한 소절 부르듯이,<br>노래에 입 모양이랑 표정을 맞춰 찍어요.</p>
+    <p>믹스와 촬영은 제가 하고, 영상은 Mr. SolLim님과 함께 만들어요 :)</p>
     <dl class="facts">
       <div><dt>모델</dt><dd>Live2D(라투디) · 3D</dd></div>
       <div><dt>사용 앱</dt><dd>VTube Studio · iFacialMocap</dd></div>
       <div><dt>휴대폰</dt><dd>iPhone 16 Pro Max</dd></div>
     </dl>
-    <details class="compact"><summary>마이크도 고를 수 있나요?</summary><div class="fold-body"><p>마이크 없이 찍어도 좋아요! 쓰고 싶은 마이크가 있으면 에셋을 보내 주세요.</p><p>제 마이크를 쓰실 분은 아래에서 보고 신청서에 골라 주세요 :)</p><div class="mic-grid" id="mic-preview" aria-label="유안의 마이크 A부터 I"></div></div></details>
+    <details class="compact"><summary>마이크도 고를 수 있나요?</summary><div class="fold-body"><p>마이크 없이 찍어도 좋아요! 쓰고 싶은 마이크가 있으면 에셋을 보내 주세요.</p><p>사용할 수 있는 마이크 에셋을 모아 뒀어요. 마음에 드는 게 있으면 신청할 때 골라 주세요 :)</p><div class="mic-grid" id="mic-preview" aria-label="촬영용 마이크 에셋 A부터 I"></div></div></details>
   </div>
 </section>
 
@@ -184,42 +187,47 @@ label.mic-card, .mic-later { cursor: pointer; }
   <h2 id="price-title">얼마예요?</h2>
   <dl class="rates-card">
     <div class="rate-line"><dt>올인원 1곡</dt><dd>35,000원</dd></div>
-    <div class="rate-line"><dt>올인원 5곡 묶음</dt><dd>150,000원 <small>(곡당 30,000원)</small></dd></div>
+    <div class="rate-line"><dt>올인원 5곡 묶음</dt><dd>150,000원</dd></div>
   </dl>
-  <p class="help">솔로 1인 · 메인 보컬 1트랙 · 곡당 40초 이내<br>5곡 묶음은 같은 모델과 자막 스타일로 진행해요.</p>
-  <aside class="loyalty"><h3>맡기신 곡이 5곡 쌓이면?</h3>
-    <p>이 쇼츠 커미션에서 5곡을 완료하면 <strong>6곡째부터</strong> 단골가예요. 그때부터는 올인원 한 곡만 맡겨도 <strong>30,000원!</strong></p>
-    <p class="help">쇼츠용으로 믹스만, 촬영만 맡긴 곡도 합산해요. 같은 곡은 한 번만 세요.</p>
+  <p class="help">솔로 1인 · 메인 보컬 1트랙 · 곡당 40초 이내<br>2~4곡도 함께 신청할 수 있어요. 5곡 묶음은 같은 모델로 촬영해요.</p>
+  <aside class="loyalty"><h3>올인원으로 5곡을 맡기셨나요?</h3>
+    <p>한 번에 맡기셔도, 한 곡씩 나눠 맡기셔도 좋아요. <strong>올인원으로 완료한 곡이 5곡</strong> 쌓이면 다음 신청부터 <strong>곡당 30,000원</strong>이에요.</p>
   </aside>
   <details class="fold"><summary>두 가지 작업 가격</summary><div class="fold-body"><table aria-label="두 가지 작업 가격"><thead><tr><th scope="col">작업</th><th scope="col">40초 이내</th><th scope="col">10초당</th></tr></thead><tbody id="two-rates"></tbody></table></div></details>
-  <details class="fold"><summary>한 가지 작업 가격</summary><div class="fold-body"><table aria-label="한 가지 작업 가격"><thead><tr><th scope="col">작업</th><th scope="col">40초 이내</th><th scope="col">10초당</th></tr></thead><tbody id="one-rates"></tbody></table><p class="help">믹스만 맡기실 분은 제 믹스 페이지에서 신청해 주세요.</p><p><a class="plain" href="https://artmug.kr/index.php?channel=view&amp;uid=62258" target="_top">유안 믹스 커미션으로 가기</a></p></div></details>
+  <details class="fold"><summary>한 가지 작업 가격</summary><div class="fold-body"><table aria-label="한 가지 작업 가격"><thead><tr><th scope="col">작업</th><th scope="col">40초 이내</th><th scope="col">10초당</th></tr></thead><tbody id="one-rates"></tbody></table><p class="help">믹스만 맡기실 분은 제 믹스 페이지에서 신청해 주세요.</p><p><a class="plain" href="https://artmug.kr/index.php?channel=view&amp;uid=62258" target="_top">유안 믹스 커미션 바로가기</a></p></div></details>
   <details class="fold"><summary>40초가 넘으면 얼마예요?</summary><div class="fold-body">
-    <p>기본 40초에 <strong>10초씩, 최대 60초</strong>까지 추가할 수 있어요. 올인원은 10초당 5,000원이에요.</p>
+    <p>기본 40초에 <strong>10초씩, 최대 5번</strong> 추가할 수 있어요.</p>
     <dl class="rates-card">
       <div class="rate-line"><dt>40초 초과 ~ 50초</dt><dd>10초 1회 추가</dd></div>
       <div class="rate-line"><dt>50초 초과 ~ 60초</dt><dd>10초 2회 추가</dd></div>
-    </dl><p class="help">5곡 묶음도 길이는 곡마다 따로 계산해요.</p>
+      <div class="rate-line"><dt>60초 초과 ~ 1분 10초</dt><dd>10초 3회 추가</dd></div>
+      <div class="rate-line"><dt>1분 10초 초과 ~ 1분 20초</dt><dd>10초 4회 추가</dd></div>
+      <div class="rate-line"><dt>1분 20초 초과 ~ 1분 30초</dt><dd>10초 5회 추가</dd></div>
+    </dl><p class="help">여러 곡을 맡기셔도 길이는 곡마다 따로 계산해요.</p>
   </div></details>
-  <details class="fold"><summary>급하게 받고 싶어요</summary><div class="fold-body">
+  <details class="fold"><summary>빠른 마감도 가능한가요?</summary><div class="fold-body">
     <table aria-label="한 곡 급행 추가금"><thead><tr><th scope="col">한 곡 기준</th><th scope="col">48시간 이내</th><th scope="col">24시간 이내</th></tr></thead><tbody id="rush-rates"></tbody></table>
     <p class="help">급한 곡만 골라 주세요. 결제 전에 자료 준비 시각이랑 가능한 납품 시각을 먼저 맞춰 봐요!</p>
   </div></details>
 </section>
 
 <section class="section" id="order" aria-labelledby="order-title">
-  <div class="section-head"><h2 id="order-title">쇼츠 신청서</h2><p>작업을 고르면 바로 견적이 나와요.</p></div>
+  <div class="section-head"><h2 id="order-title">신청 양식</h2><p>작업을 고르면 바로 견적이 나와요.</p></div>
   <div class="order-card">
-    <fieldset class="mode-set"><legend>어디까지 맡길까요?</legend>
+    <fieldset class="mode-set"><legend>맡기실 작업을 골라 주세요</legend>
       <div class="mode-tabs">
         <label class="tab"><input type="radio" name="kind" value="all" checked>올인원</label>
         <label class="tab"><input type="radio" name="kind" value="two">2가지만</label>
         <label class="tab"><input type="radio" name="kind" value="one">1가지만</label>
       </div>
     </fieldset>
-    <div id="all-box"><label class="field">올인원 곡 수<select id="count"><option value="1">1곡</option><option value="5">5곡 묶음</option></select></label>
-      <label class="tick" id="return-box"><input id="returning" type="checkbox">이전에 이 쇼츠 커미션에서 5곡 이상 완료했어요.</label>
-    </div>
-    <label class="field" id="two-box" hidden>두 가지 작업<select id="two"><option value="ms">믹스 + 촬영</option><option value="me">믹스 + 편집</option><option value="se">촬영 + 편집</option></select></label>
+    <fieldset class="mode-set single-mode" id="two-box" hidden><legend>두 가지 작업</legend>
+      <div class="mode-tabs combinations">
+        <label class="tab"><input type="radio" name="pair" value="ms" checked>믹스 + 촬영</label>
+        <label class="tab"><input type="radio" name="pair" value="me">믹스 + 편집</label>
+        <label class="tab"><input type="radio" name="pair" value="se">촬영 + 편집</label>
+      </div>
+    </fieldset>
     <fieldset class="mode-set single-mode" id="one-box" hidden><legend>한 가지 작업</legend>
       <div class="mode-tabs">
         <label class="tab"><input type="radio" name="single" value="s" checked>촬영</label>
@@ -227,15 +235,29 @@ label.mic-card, .mic-later { cursor: pointer; }
         <a class="tab mix-link" href="https://artmug.kr/index.php?channel=view&amp;uid=62258" target="_top">믹스만 신청 ↗</a>
       </div>
     </fieldset>
+    <fieldset class="mode-set single-mode" id="count-box"><legend>신청 곡 수</legend>
+      <div class="mode-tabs counts">
+        <label class="tab"><input type="radio" name="count" value="1" checked>1곡</label>
+        <label class="tab"><input type="radio" name="count" value="2">2곡</label>
+        <label class="tab"><input type="radio" name="count" value="3">3곡</label>
+        <label class="tab"><input type="radio" name="count" value="4">4곡</label>
+        <label class="tab"><input type="radio" name="count" value="5">5곡</label>
+      </div>
+      <p class="help" id="bundle-hint" hidden>같은 모델로 찍는 올인원 5곡 묶음이에요.</p>
+      <label class="tick" id="return-box"><input id="returning" type="checkbox">이전에 올인원으로 5곡 이상 완료했어요.</label>
+    </fieldset>
     <div class="songs-block">
+      <p class="help song-hint" id="songs-hint" hidden>정해진 곡부터 적어 주세요. 나머지는 미정으로 두셔도 돼요!</p>
       <div class="song-nav" id="song-nav" role="group" aria-label="입력할 곡 선택" hidden></div>
       <div id="songs"></div>
     </div>
     <template id="song-row">
       <fieldset class="song">
         <legend>곡 정보</legend>
-        <label class="field">곡명 · 원곡 링크<input class="song-name" type="text" placeholder="곡명이나 원곡 주소"></label>
-        <label class="field">완성 길이<select class="length"><option value="40">40초 이내</option><option value="50">50초 이내</option><option value="60">60초 이내</option></select></label>
+        <label class="tick pending-choice"><input class="pending" type="checkbox">곡은 아직 미정이에요</label>
+        <p class="help pending-help" hidden>곡명과 구간은 나중에 알려 주세요. 길이와 납품 속도는 지금 골라도 돼요.</p>
+        <label class="field song-title-field">곡명 · 원곡 링크<input class="song-name" type="text" placeholder="곡명이나 원곡 주소"></label>
+        <label class="field">완성 길이<select class="length"><option value="40">40초 이내</option><option value="50">50초 이내</option><option value="60">60초 이내</option><option value="70">1분 10초 이내</option><option value="80">1분 20초 이내</option><option value="90">1분 30초 이내</option></select></label>
         <details class="compact clip"><summary>원곡에서 부른 구간 적기</summary><div class="fold-body"><div class="range-row">
           <label class="field">시작<input class="start" type="text" placeholder="0:42" autocomplete="off"></label>
           <label class="field">끝<input class="end" type="text" placeholder="1:22" autocomplete="off"></label>
@@ -243,7 +265,7 @@ label.mic-card, .mic-later { cursor: pointer; }
         <label class="field">납품 속도<select class="rush"><option value="normal">일반 일정</option><option value="h48">48시간 이내</option><option value="h24">24시간 이내</option></select></label>
         <p class="help rush-help" hidden>급행은 결제 전에 납품 시각을 먼저 맞춰 주세요.</p>
         <div class="mic-box">
-        <label class="field">마이크 소품<select class="mic"><option value="none">마이크 없이</option><option value="yuan">유안이 가진 마이크 중에서 고르기</option><option value="own">내 마이크 에셋 보내기</option></select></label>
+        <label class="field">마이크 소품<select class="mic"><option value="none">마이크 없이</option><option value="asset">마이크 에셋 고르기</option><option value="own">내 마이크 에셋 보내기</option></select></label>
         <p class="help mic-help" hidden></p>
         <fieldset class="mic-stock" hidden><legend>어떤 마이크로 찍을까요?</legend><div class="mic-grid"></div></fieldset>
         </div>
@@ -252,10 +274,17 @@ label.mic-card, .mic-later { cursor: pointer; }
     </template>
     <div class="choices">
       <div id="shoot-fields">
-        <label class="field" id="model-box">모델 종류<select id="model"><option value="미정">선택해 주세요</option><option value="Live2D">Live2D (라투디)</option><option>3D</option></select></label>
+        <fieldset class="mode-set" id="model-box"><legend>모델 종류</legend>
+          <div class="mode-tabs">
+            <label class="tab"><input type="radio" name="model" value="Live2D">Live2D (라투디)</label>
+            <label class="tab"><input type="radio" name="model" value="3D">3D</label>
+            <label class="tab" id="mixed-model" hidden><input type="radio" name="model" value="곡마다 다름">곡마다 달라요</label>
+            <label class="tab"><input type="radio" name="model" value="미정" checked>미정</label>
+          </div>
+        </fieldset>
       </div>
-      <label class="field">포트폴리오 사용<select id="share"><option value="normal">1:1 상담에서만 열람</option><option value="private">완전 비공개 (+2,000원 / 주문당)</option><option value="public">아트머그 샘플 공개 (2,000원 할인)</option></select></label>
-      <label class="field" id="feature-box" hidden>공개할 샘플 1곡<select id="feature"></select></label>
+      <label class="field">포트폴리오 사용<select id="share" aria-describedby="share-help"><option value="normal">문의자에게만 공유 (기본)</option><option value="private">완전 비공개 (+2,000원 / 주문당)</option><option value="public">공개 샘플 사용 동의 (−2,000원 / 주문당)</option></select></label>
+      <p class="help" id="share-help"></p>
       <details class="compact"><summary>희망 납품일 · 요청 사항 적기</summary><div class="fold-body">
         <label class="field">희망 납품일 (선택)<input id="due" type="date"></label>
         <label class="field">요청 사항 (선택)<textarea id="note" rows="2" placeholder="원하는 분위기나 자막 색이 있나요?"></textarea></label>
@@ -264,45 +293,42 @@ label.mic-card, .mic-later { cursor: pointer; }
     </div>
     <div class="quote"><div class="quote-top"><b>예상 견적</b><output class="quote-total" id="total" aria-live="polite">35,000원</output></div><p class="breakdown" id="breakdown"></p></div>
     <button class="copy" id="copy" type="button">신청 내용 복사하기</button><p class="status" id="status" role="status"></p>
-    <p class="help">복사한 신청서와 파일을 아트머그 문의로 보내 주세요.</p>
-    <details class="compact" id="preview-box"><summary>복사될 내용 보기</summary><div class="fold-body"><textarea class="preview" id="preview" aria-label="복사될 신청서" rows="8" readonly></textarea></div></details>
+    <p class="help">복사한 신청 양식을 아트머그 문의로 보내 주세요.</p>
+    <details class="compact" id="preview-box"><summary>복사될 내용 보기</summary><div class="fold-body"><textarea class="preview" id="preview" aria-label="복사될 신청 양식" rows="8" readonly></textarea></div></details>
   </div>
 </section>
 
 <section class="section" aria-labelledby="faq-title"><h2 id="faq-title">맡기기 전에</h2>
   <details class="fold"><summary>믹스·촬영·편집은 어디까지 해 주나요?</summary><div class="fold-body">
     <p><strong>믹스</strong>　기본 튠부터 믹스·마스터링까지 해요. 무보정 보컬 WAV와 반주는 같은 지점부터 뽑아 주세요.</p>
-    <p><strong>촬영</strong>　모델에 맞춰 노래하는 모습을 찍어요. 촬영 샘플은 준비 중이에요.</p>
-    <p><strong>편집</strong>　가사 자막은 제가 달고, 컷 정리와 가벼운 줌 등 나머지 편집은 솔림님이 해요. 1080 × 1920 세로 MP4로 보내드려요.</p>
+    <p><strong>촬영</strong>　보내 주신 모델로 노래하는 모습을 찍어요.</p>
+    <p><strong>편집</strong>　컷을 정리하고 가사 자막과 가벼운 줌을 넣어요. 1080 × 1920 세로 MP4로 보내드려요.</p>
   </div></details>
   <details class="fold"><summary>얼마나 걸리나요? 수정도 되나요?</summary><div class="fold-body">
-    <p>일반 1곡은 작업 시작 후 7일 이내예요. 5곡 묶음은 곡마다 납품일을 정해요.</p>
+    <p>일반 1곡은 작업 시작 후 7일 이내예요. 여러 곡이면 곡마다 납품일을 정해요.</p>
     <p>급행은 결제 전에 가능 여부와 시작·납품 시각을 맞춰요. 결제와 자료 전달이 끝나고 서로 정한 시작 시각부터 48시간 또는 24시간을 계산해요.</p>
-    <p>간단 수정은 1회! 오탈자나 싱크가 어긋난 부분은 횟수에 넣지 않고 고쳐요. 재녹음·재촬영은 비용부터 안내드려요.</p>
+    <p>영상 1차본을 보신 뒤 <strong>간단 수정 1회</strong>가 포함돼요. 오탈자와 자막 싱크는 수정 횟수에서 빼고 고쳐드려요.</p>
+    <p>재녹음, 믹스 수정, 재촬영은 추가 비용이 생길 수 있어요. 먼저 금액을 알려드리고 진행해요.</p>
   </div></details>
   <details class="fold"><summary>크레딧과 샘플 공개는 어떻게 하나요?</summary><div class="fold-body">
-    <p>본인 채널에 수익 창출 커버 쇼츠로 올리셔도 돼요. 유안·솔림 크레딧은 생략 OK!</p>
-    <p>기본은 1:1 문의에서만 보여드려요. 이때도 보여주는 걸 원치 않으시면 <strong>완전 비공개</strong>를 골라 주세요. 한 주문에 2,000원이고, 5곡 묶음도 같아요.</p>
-    <p>편집이 들어간 주문은 공개 샘플에 동의하면 주문당 2,000원 할인해요. 먼저 올려 주신 뒤에, 고른 한 편만 이 아트머그 페이지에 소개해요.</p>
-  </div></details>
-  <details class="fold"><summary>결제는 어떻게 해요?</summary><div class="fold-body">
-    <p>문의로 일정을 확인한 뒤 아트머그에서 기본 구성 하나를 골라 주세요. 56초 올인원이라면 ‘길이 추가’에서 올인원을 고르고 수량을 2로 맞춰 주세요.</p>
-    <p>급행은 ‘급행 · 곡별’에서 신청 구성과 시간을 골라 주세요. 같은 조건이 두 곡이면 수량은 2예요. 완전 비공개는 주문당 1회만 선택해 주세요.</p>
-    <p>샘플 공개 할인은 ‘결제금액 추가 / 합계 금액’에 <strong>-2000</strong>을 넣으면 돼요.</p>
+    <p>본인 채널에 수익 창출 커버 쇼츠로 올리셔도 돼요. 크레딧은 생략하셔도 괜찮아요!</p>
+    <p><strong>문의자에게만 공유</strong>가 기본이에요. 작업을 문의한 분께 완성본을 개별로 보여드려요. 이것도 원치 않으시면 완전 비공개를 골라 주세요. 주문당 2,000원이에요.</p>
+    <p><strong>올인원</strong>은 공개 샘플 사용에 동의하시면 <strong>주문당 2,000원 할인</strong>해요. 주문하신 완성본을 아트머그, SNS, 영상 채널 등에 포트폴리오와 홍보 샘플로 자유롭게 사용할 수 있어요.</p>
   </div></details>
   <details class="fold"><summary>취소하면 얼마나 돌려받나요?</summary><div class="fold-body">
-    <p>아트머그 대화에 취소를 남긴 시각이 기준이에요. 제가 보낸 파일을 보고 곡마다 계산해요.</p>
-    <p><strong>작가 사정으로 진행이 어렵거나 연락 두절·납기 지연 등 아트머그 공통 전액 환불 요건에 해당하면 전액 환불해요.</strong></p>
-    <table aria-label="단순 변심 시 곡별 환불"><thead><tr><th scope="col">단순 변심으로 취소한 시점</th><th scope="col">곡별 환불</th></tr></thead><tbody>
-      <tr><th scope="row">작업 파일을 받기 전</th><td>100%</td></tr>
-      <tr><th scope="row">일부 구간이나 일부 작업만 받은 뒤</th><td>70%</td></tr>
-      <tr><th scope="row">모든 작업이 담긴 전체 확인본을 받은 뒤</th><td>50%</td></tr>
-      <tr><th scope="row">약속한 최종본 전달 · 수령 완료 뒤</th><td>0%</td></tr>
+    <p><strong>제 사정으로 작업을 진행하기 어려우면 100% 환불해요.</strong></p>
+    <p>단순 변심은 아래 기준으로 곡마다 계산해요.</p>
+    <table aria-label="단순 변심 시 곡별 환불률"><thead><tr><th scope="col">작업 단계</th><th scope="col">환불률</th></tr></thead><tbody>
+      <tr><th scope="row">작업 시작 전</th><td>100%</td></tr>
+      <tr><th scope="row">시작 후 ~ ⅓ 미만</th><td>90%</td></tr>
+      <tr><th scope="row">⅓ 이상 ~ ⅔ 미만</th><td>60%</td></tr>
+      <tr><th scope="row">⅔ 이상 ~ 1차본 전달 전</th><td>30%</td></tr>
+      <tr><th scope="row">신청한 전체 구간의 1차본 전달 후</th><td>0%</td></tr>
     </tbody></table>
-    <p class="help">5곡 묶음은 곡당 30,000원에 해당 곡의 길이·급행료를 더하고, 주문 전체 할인·추가금은 곡 수로 나눠요. 옵션 없는 묶음에서 2곡 수령 완료, 3곡 파일 전달 전이면 남은 3곡 취소 시 90,000원이에요.</p>
-    <p class="help">제 사정으로 급행 시각이 지났는데 계속 진행하시면 해당 곡의 급행료는 전액 돌려드려요. 주문 관리에서 환불을 신청할 수 있고, 의견이 다르면 고객문의로 중재를 요청할 수 있어요. 법에서 보장하는 청약철회와 계약 내용과 다른 납품에 대한 권리도 적용돼요.</p>
+    <p class="help">올인원은 믹스 완료를 ⅓, 촬영 완료를 ⅔로 봐요. 한두 가지 작업은 어떤 단계가 ⅓과 ⅔인지 시작 전에 정해요. 1차본에는 신청하신 작업이 모두 들어가요.</p>
+    <p>약속한 빠른 마감 시각을 넘기면 해당 곡의 <strong>급행료 전액을 환불</strong>하고 작업을 이어가요.</p>
+    <p class="help">아트머그 공통 전액 환불 요건과 법에서 보장하는 청약철회 사유는 우선 적용돼요.</p>
   </div></details>
-  <p class="credit">믹스 · 촬영 · 가사 자막　유안<br>컷 편집 · 줌 등 나머지 영상 편집　솔림</p>
 </section>
 </main>
 <script>
@@ -341,8 +367,8 @@ function songRange(start, end, band) {
   if (!Number.isFinite(a) || !Number.isFinite(b)) return { error: '0:42 또는 42처럼 적어 주세요.' };
   const ms = b - a;
   if (ms <= 0) return { error: '끝나는 시간이 시작보다 뒤여야 해요.' };
-  if (ms > 60000) return { error: '한 곡은 60초까지 가능해요.' };
-  return { ms, band: ms <= 40000 ? '40' : ms <= 50000 ? '50' : '60', exact: true };
+  if (ms > 90000) return { error: '한 곡은 1분 30초까지 가능해요.' };
+  return { ms, band: String(40 + 10 * extraUnits(ms)), exact: true };
 }
 
 function extraUnits(ms) {
@@ -357,13 +383,13 @@ function rushFee(rate, speed) {
 function quote(key, songs, returning, share) {
   const rate = rates[key];
   const bundle = key === 'all' && songs.length === 5;
-  const loyalty = key === 'all' && songs.length === 1 && returning;
-  const base = bundle ? prices.bundle : loyalty ? prices.returning : rate.base;
+  const unitPrice = key === 'all' && returning ? prices.returning : rate.base;
+  const base = bundle ? prices.bundle : unitPrice * songs.length;
   const units = songs.reduce((sum, song) => sum + extraUnits(song.ms), 0);
   const extra = units * rate.step;
   const rush = songs.reduce((sum, song) => sum + rushFee(rate, song.speed), 0);
   const privacy = share === 'private' ? prices.private : 0;
-  const discount = rate.edit && share === 'public' ? prices.sample : 0;
+  const discount = key === 'all' && share === 'public' ? prices.sample : 0;
   return { base, units, extra, rush, privacy, discount, total: base + extra + rush + privacy - discount };
 }
 
@@ -413,9 +439,9 @@ function showMicrophones(grid, groupName) {
 
 function micChoice(card) {
   const mode = card.querySelector('.mic');
-  if (mode.value !== 'yuan') return mode.selectedOptions[0].textContent;
+  if (mode.value !== 'asset') return mode.selectedOptions[0].textContent;
   const code = card.querySelector('.mic-stock input:checked')?.value;
-  return code ? '유안 보유 마이크 ' + code : '유안 보유 마이크 · 문의 때 선택';
+  return code ? '마이크 에셋 ' + code : '마이크 에셋 · 문의 때 선택';
 }
 
 function showRates(table, keys) {
@@ -435,6 +461,7 @@ function init() {
   const el = id => document.getElementById(id);
   const selectedLabel = select => select.selectedOptions[0].textContent;
   const root = el('order');
+  const choice = name => root.querySelector('input[name="' + name + '"]:checked').value;
   const cards = [];
   let activeSong = 0;
 
@@ -454,6 +481,7 @@ function init() {
     const card = el('song-row').content.firstElementChild.cloneNode(true);
     card.id = 'song-' + number;
     card.hidden = index > 0;
+    card.querySelector('.pending').checked = index > 0;
     el('songs').appendChild(card);
     const button = document.createElement('button');
     button.type = 'button';
@@ -465,32 +493,44 @@ function init() {
     });
     el('song-nav').appendChild(button);
     cards.push({ card, button });
-    el('feature').add(new Option(number + '번 곡', String(number)));
   }
 
   function render() {
-    const group = root.querySelector('input[name=kind]:checked').value;
-    const key = group === 'one' ? root.querySelector('input[name=single]:checked').value : group === 'two' ? el('two').value : 'all';
+    const group = choice('kind');
+    const key = group === 'two' ? choice('pair') : group === 'one' ? choice('single') : 'all';
     const rate = rates[key];
-    const quantity = group === 'all' ? Number(el('count').value) : 1;
-    const returning = group === 'all' && quantity === 1 && el('returning').checked;
-    for (const kind of ['all', 'two', 'one']) el(kind + '-box').hidden = kind !== group;
-    el('return-box').hidden = group !== 'all' || quantity !== 1;
+    const quantity = Number(choice('count'));
+    const bundle = group === 'all' && quantity === 5;
+    const canUseLoyalty = group === 'all' && !bundle;
+    const returning = canUseLoyalty && el('returning').checked;
+    el('two-box').hidden = group !== 'two';
+    el('one-box').hidden = group !== 'one';
+    el('return-box').hidden = !canUseLoyalty;
+    el('bundle-hint').hidden = !bundle;
+    el('songs-hint').hidden = quantity === 1;
     el('shoot-fields').hidden = !rate.shot;
-    const micNotes = { none: '', yuan: '', own: '문의하실 때 사용할 마이크 에셋도 같이 보내 주세요.' };
+    el('mixed-model').hidden = quantity === 1 || bundle;
+    if (el('mixed-model').hidden && choice('model') === '곡마다 다름') {
+      root.querySelector('input[name=model][value="미정"]').checked = true;
+    }
 
     const share = el('share');
     const publicOption = share.querySelector('option[value=public]');
-    publicOption.hidden = !rate.edit;
-    publicOption.disabled = !rate.edit;
-    if (!rate.edit && share.value === 'public') share.value = 'normal';
-    const release = rate.edit && share.value === 'public';
-    el('feature-box').hidden = !release || quantity !== 5;
+    publicOption.hidden = group !== 'all';
+    publicOption.disabled = group !== 'all';
+    if (publicOption.disabled && share.value === 'public') share.value = 'normal';
+    const shareDescriptions = {
+      normal: '작업을 문의한 분에게만 완성본을 개별로 보여드려요.',
+      private: '완성본을 문의 샘플이나 공개 포트폴리오로 사용하지 않아요.',
+      public: '이 주문의 완성본을 아트머그·SNS·영상 채널 등에 포트폴리오와 홍보 샘플로 자유롭게 사용할 수 있어요.'
+    };
+    el('share-help').textContent = shareDescriptions[share.value];
 
     const inputs = rate.mix ? ['무보정 보컬 WAV', '반주(MR)'] : ['최종 음원'];
     if (rate.shot) {
       inputs.push('구동 가능한 Live2D·3D 모델');
-      const needsMicFile = cards.slice(0, quantity).some(({ card }) => card.querySelector('.mic').value === 'own');
+      const needsMicFile = cards.slice(0, quantity).some(({ card }) =>
+        !card.querySelector('.pending').checked && card.querySelector('.mic').value === 'own');
       if (needsMicFile) inputs.push('마이크 에셋');
     } else if (rate.edit) inputs.push('촬영본');
     if (rate.edit) inputs.push('사용할 가사');
@@ -504,22 +544,28 @@ function init() {
     const songs = [];
     const entries = [];
     const invalidSongs = [];
-    if (quantity === 1) activeSong = 0;
+    activeSong = Math.min(activeSong, quantity - 1);
     el('song-nav').hidden = quantity === 1;
     cards.forEach(({ card, button }, index) => {
       const number = index + 1;
-      card.hidden = index !== activeSong || index >= quantity;
+      button.hidden = index >= quantity;
+      card.hidden = index !== activeSong || button.hidden;
       button.setAttribute('aria-pressed', String(index === activeSong));
-      if (index >= quantity) return;
+      if (button.hidden) return;
       const field = selector => card.querySelector(selector);
       field('legend').textContent = quantity === 1 ? '곡 정보' : number + '번 곡 정보';
       const start = field('.start'), end = field('.end'), length = field('.length');
-      const range = songRange(start.value, end.value, length.value);
-      const name = field('.song-name').value.trim();
+      const pending = field('.pending').checked;
+      field('.song-title-field').hidden = pending;
+      field('.clip').hidden = pending;
+      field('.pending-help').hidden = !pending;
+      const range = songRange(pending ? '' : start.value, pending ? '' : end.value, length.value);
+      const name = pending ? '아직 미정이에요' : field('.song-name').value.trim() || '곡 미정';
       const mic = field('.mic'), micHelp = field('.mic-help');
-      field('.mic-box').hidden = !rate.shot;
+      const offerMic = rate.shot && !pending;
+      field('.mic-box').hidden = !offerMic;
       const stock = field('.mic-stock');
-      stock.hidden = !rate.shot || mic.value !== 'yuan';
+      stock.hidden = !offerMic || mic.value !== 'asset';
       const grid = field('.mic-grid');
       if (!stock.hidden && !grid.childElementCount) showMicrophones(grid, 'mic-song-' + number);
       const rush = field('.rush');
@@ -529,14 +575,13 @@ function init() {
         if (option.textContent !== label) option.textContent = label;
       }
       field('.rush-help').hidden = rush.value === 'normal';
-      micHelp.textContent = rate.shot ? micNotes[mic.value] : '';
+      micHelp.textContent = offerMic && mic.value === 'own' ? '사용할 마이크 에셋도 함께 보내 주세요.' : '';
       micHelp.hidden = !micHelp.textContent;
-      el('feature').options[index].textContent = number + '번 곡' + (name ? ' · ' + name : '');
       field('.error').textContent = range.error || '';
       start.setAttribute('aria-invalid', String(Boolean(range.error)));
       end.setAttribute('aria-invalid', String(Boolean(range.error)));
       button.classList.toggle('invalid', Boolean(range.error));
-      button.setAttribute('aria-label', number + '번 곡' + (range.error ? ' · 구간 확인' : ''));
+      button.setAttribute('aria-label', number + '번 곡' + (range.error ? ' · 구간 확인' : pending ? ' · 미정' : ''));
       length.disabled = Boolean(range.exact);
       field('.clip summary').textContent = range.exact ? '부른 구간 · ' + start.value.trim() + ' ~ ' + end.value.trim() : '원곡에서 부른 구간 적기';
       if (range.error) {
@@ -549,8 +594,8 @@ function init() {
       const units = extraUnits(range.ms);
       if (units) clip += ' · 10초 ' + units + '회 추가';
       clip += ' / ' + selectedLabel(rush);
-      if (rate.shot && quantity > 1) clip += ' / ' + micChoice(card);
-      entries.push(number + '. ' + (name || '곡 미정') + ' / ' + clip);
+      if (offerMic && quantity > 1) clip += ' / ' + micChoice(card);
+      entries.push(number + '. ' + name + ' / ' + clip);
     });
 
     el('copy').disabled = invalidSongs.length > 0;
@@ -563,24 +608,25 @@ function init() {
     }
 
     const q = quote(key, songs, returning, share.value);
-    const title = group !== 'all' ? rate.label : quantity === 5 ? '올인원 5곡 묶음' : returning ? '6곡째부터 올인원 1곡' : '올인원 1곡';
+    const title = bundle ? '올인원 5곡 묶음' : rate.label + ' ' + quantity + '곡' + (returning ? ' (단골가)' : '');
     const items = [title + ' ' + won(q.base)];
-    if (q.units) items.push((quantity === 5 ? '곡별 합산 ' : '') + '10초 ' + q.units + '회 추가 +' + won(q.extra));
+    if (q.units) items.push((quantity > 1 ? '곡별 합산 ' : '') + '10초 ' + q.units + '회 추가 +' + won(q.extra));
     if (q.rush) items.push('급행 +' + won(q.rush));
     if (q.privacy) items.push('완전 비공개 +' + won(q.privacy));
     if (q.discount) items.push('샘플 공개 −' + won(q.discount));
     el('total').textContent = won(q.total);
     el('breakdown').textContent = items.join(' · ');
 
-    const lines = ['[유안 커버 쇼츠 신청서]', '작업 구성　' + (group === 'all' ? '올인원 (믹스 + 촬영 + 편집)' : rate.label), '곡 수　' + quantity + '곡'];
-    if (returning) lines.push('단골가　이전에 5곡 이상 완료');
+    const lines = ['[유안 커버 쇼츠 신청 양식]', '작업 구성　' + (group === 'all' ? '올인원 (믹스 + 촬영 + 편집)' : rate.label), '곡 수　' + quantity + '곡'];
+    if (returning) lines.push('단골가　올인원 5곡 이상 완료');
     if (rate.shot) {
-      lines.push('모델 종류　' + el('model').value);
-      if (quantity === 1) lines.push('마이크　' + micChoice(cards[0].card));
+      lines.push('모델 종류　' + choice('model'));
+      const firstCard = cards[0].card;
+      if (quantity === 1 && !firstCard.querySelector('.pending').checked) lines.push('마이크　' + micChoice(firstCard));
     }
     lines.push('', '[곡과 구간]', ...entries, '', '준비할 파일　' + files,
       '희망 납품일　' + (el('due').value || '협의'), '포트폴리오　' + selectedLabel(share));
-    if (release && quantity === 5) lines.push('공개할 샘플　' + selectedLabel(el('feature')));
+    if (share.value === 'public') lines.push('공개 활용 범위　' + shareDescriptions.public);
     lines.push('요청 사항　' + (el('note').value.trim() || '없음'), '', '예상 견적　' + won(q.total), items.join(' / '));
     el('preview').value = lines.join('\n');
   }
