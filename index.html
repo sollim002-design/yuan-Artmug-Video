@@ -198,6 +198,7 @@ label.mic-card, .mic-later { cursor: pointer; }
   <aside class="loyalty"><h3>올인원으로 5곡을 맡기셨나요?</h3>
     <p>한 번에 맡기셔도, 한 곡씩 나눠 맡기셔도 좋아요. <strong>올인원으로 완료한 곡이 5곡</strong> 쌓이면 다음 신청부터 <strong>곡당 30,000원</strong>이에요.</p>
   </aside>
+  <p class="help">올인원은 한 곡을 공개 샘플로 써도 괜찮으시면 주문당 2,000원 할인해요. 5곡 묶음과 단골가에도 적용돼요.</p>
   <details class="fold"><summary>두 가지 작업 가격</summary><div class="fold-body"><table aria-label="두 가지 작업 가격"><thead><tr><th scope="col">작업</th><th scope="col">40초 이내</th><th scope="col">10초당</th></tr></thead><tbody id="two-rates"></tbody></table></div></details>
   <details class="fold"><summary>한 가지 작업 가격</summary><div class="fold-body"><table aria-label="한 가지 작업 가격"><thead><tr><th scope="col">작업</th><th scope="col">40초 이내</th><th scope="col">10초당</th></tr></thead><tbody id="one-rates"></tbody></table><p class="help">믹스만 맡기실 분은 제 믹스 페이지에서 신청해 주세요.</p><p><a class="plain" href="https://artmug.kr/index.php?channel=view&amp;uid=62258" target="_top">유안 믹스 커미션 바로가기</a></p></div></details>
   <details class="fold"><summary>40초가 넘으면 얼마예요?</summary><div class="fold-body">
@@ -285,8 +286,9 @@ label.mic-card, .mic-later { cursor: pointer; }
           </div>
         </fieldset>
       </div>
-      <label class="field">포트폴리오 사용<select id="share" aria-describedby="share-help"><option value="normal">문의자에게만 공유 (기본)</option><option value="private">완전 비공개 (+2,000원 / 주문당)</option><option value="public">공개 샘플 사용 동의 (−2,000원 / 주문당)</option></select></label>
+      <label class="field">포트폴리오 사용<select id="share" aria-describedby="share-help"><option value="normal">문의자에게만 공유 (기본)</option><option value="private">완전 비공개 (+2,000원 / 주문당)</option><option value="public">한 곡 공개 샘플 동의 (주문당 −2,000원)</option></select></label>
       <p class="help" id="share-help"></p>
+      <label class="field" id="sample-song-field" hidden>공개해도 되는 곡<select id="sample-song"><option value="">문의할 때 정할게요</option></select></label>
       <details class="compact"><summary>희망 납품일 · 요청 사항 적기</summary><div class="fold-body">
         <label class="field">희망 납품일 (선택)<input id="due" type="date"></label>
         <label class="field">요청 사항 (선택)<textarea id="note" rows="2" placeholder="원하는 분위기나 자막 색이 있나요?"></textarea></label>
@@ -316,7 +318,8 @@ label.mic-card, .mic-later { cursor: pointer; }
   <details class="fold"><summary>크레딧과 샘플 공개는 어떻게 하나요?</summary><div class="fold-body">
     <p>본인 채널에 수익 창출 커버 쇼츠로 올리셔도 돼요. 크레딧은 생략하셔도 괜찮아요!</p>
     <p><strong>문의자에게만 공유</strong>가 기본이에요. 작업을 문의한 분께 완성본을 개별로 보여드려요. 이것도 원치 않으시면 완전 비공개를 골라 주세요. 주문당 2,000원이에요.</p>
-    <p><strong>올인원</strong>은 공개 샘플 사용에 동의하시면 <strong>주문당 2,000원 할인</strong>해요. 주문하신 완성본을 아트머그, SNS, 영상 채널 등에 포트폴리오와 홍보 샘플로 자유롭게 사용할 수 있어요.</p>
+    <p><strong>올인원 공개 샘플</strong>은 한 곡만 골라 주세요. 고른 곡은 아트머그·SNS·영상 채널에서 포트폴리오와 홍보 샘플로 자유롭게 사용해요. 여러 곡을 맡기셔도 할인은 <strong>한 주문에 2,000원</strong>이에요.</p>
+    <p>어느 곡을 공개할지 미정이면 문의할 때 정해도 돼요. 나머지 곡은 작업을 문의한 분에게만 개별로 보여드려요.</p>
   </div></details>
   <details class="fold"><summary>취소하면 얼마나 돌려받나요?</summary><div class="fold-body">
     <table class="refund-table" aria-label="단순 변심 시 곡별 환불률"><thead><tr><th scope="col">단순 변심으로 취소할 때</th><th scope="col">곡별 환불률</th></tr></thead><tbody>
@@ -467,6 +470,7 @@ function init() {
   const el = id => document.getElementById(id);
   const selectedLabel = select => select.selectedOptions[0].textContent;
   const root = el('order');
+  const sampleSong = el('sample-song');
   const choice = name => root.querySelector('input[name="' + name + '"]:checked').value;
   const cards = [];
   let activeSong = 0;
@@ -498,7 +502,9 @@ function init() {
       render();
     });
     el('song-nav').appendChild(button);
-    cards.push({ card, button });
+    const sampleOption = new Option(number + '번 곡', String(number));
+    sampleSong.add(sampleOption);
+    cards.push({ card, button, sampleOption });
   }
 
   function render() {
@@ -521,12 +527,16 @@ function init() {
     publicOption.hidden = group !== 'all';
     publicOption.disabled = group !== 'all';
     if (publicOption.disabled && share.value === 'public') share.value = 'normal';
+    const publicSample = share.value === 'public';
+    el('sample-song-field').hidden = !publicSample || quantity === 1;
+    if (!publicSample || Number(sampleSong.value) > quantity) sampleSong.value = '';
     const shareDescriptions = {
       normal: '작업을 문의한 분에게만 완성본을 개별로 보여드려요.',
       private: '완성본을 문의 샘플이나 공개 포트폴리오로 사용하지 않아요.',
-      public: '이 주문의 완성본을 아트머그·SNS·영상 채널 등에 포트폴리오와 홍보 샘플로 자유롭게 사용할 수 있어요.'
+      public: '선택한 한 곡은 아트머그·SNS·영상 채널에서 포트폴리오와 홍보 샘플로 자유롭게 사용해요.'
     };
-    el('share-help').textContent = shareDescriptions[share.value];
+    const shareHelp = shareDescriptions[share.value] + (publicSample && quantity > 1 ? ' 나머지 곡은 문의자에게만 개별로 보여드려요.' : '');
+    el('share-help').textContent = shareHelp;
 
     const inputs = rate.mix ? ['무보정 보컬 WAV', '반주(MR)'] : ['최종 음원'];
     if (rate.shot) {
@@ -548,9 +558,11 @@ function init() {
     const invalidSongs = [];
     activeSong = Math.min(activeSong, quantity - 1);
     el('song-nav').hidden = quantity === 1;
-    cards.forEach(({ card, button }, index) => {
+    cards.forEach(({ card, button, sampleOption }, index) => {
       const number = index + 1;
       button.hidden = index >= quantity;
+      sampleOption.hidden = button.hidden;
+      sampleOption.disabled = button.hidden;
       card.hidden = index !== activeSong || button.hidden;
       button.setAttribute('aria-pressed', String(index === activeSong));
       if (button.hidden) return;
@@ -565,6 +577,7 @@ function init() {
       field('.length-field').hidden = Boolean(range.consult);
       field('.long-help').hidden = !range.consult;
       const name = pending ? '아직 미정이에요' : field('.song-name').value.trim() || '곡 미정';
+      sampleOption.textContent = number + '번 곡 · ' + name;
       const mic = field('.mic'), micHelp = field('.mic-help');
       const offerMic = rate.shot && !pending;
       field('.mic-box').hidden = !offerMic;
@@ -622,7 +635,7 @@ function init() {
       if (q.units) items.push((quantity > 1 ? '곡별 합산 ' : '') + '10초 ' + q.units + '회 추가 +' + won(q.extra));
       if (q.rush) items.push('급행 +' + won(q.rush));
       if (q.privacy) items.push('완전 비공개 +' + won(q.privacy));
-      if (q.discount) items.push('샘플 공개 −' + won(q.discount));
+      if (q.discount) items.push('공개 샘플 1곡 −' + won(q.discount));
     } else {
       items.push('1분을 넘는 곡이 있어요. 적어 주신 구간을 보고 전체 금액과 일정을 안내해 드려요.');
     }
@@ -638,7 +651,10 @@ function init() {
     }
     lines.push('', '[곡과 구간]', ...entries, '', '준비할 파일　' + files,
       '희망 납품일　' + (el('due').value || '협의'), '포트폴리오　' + selectedLabel(share));
-    if (share.value === 'public') lines.push('공개 활용 범위　' + shareDescriptions.public);
+    if (publicSample) {
+      const chosenSong = quantity === 1 ? cards[0].sampleOption.textContent : selectedLabel(sampleSong);
+      lines.push('공개 샘플로 쓸 한 곡　' + chosenSong, '공개 활용 범위　' + shareHelp);
+    }
     lines.push('요청 사항　' + (el('note').value.trim() || '없음'), '', '예상 견적　' + estimate, items.join(' / '));
     el('preview').value = lines.join('\n');
   }
