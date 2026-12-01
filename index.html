@@ -131,6 +131,8 @@ textarea { resize: vertical; }
 .quote-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 3px 10px; }
 .quote-total { font-weight: 800; font-size: 1.45rem; color: var(--dark-berry); }
 .copy { width: 100%; margin-top: 8px; min-height: 45px; }
+.inquiry { display: grid; place-items: center; min-height: 44px; margin-top: 7px; padding: 8px 12px; border: 1px solid #c48b9c; border-radius: 12px; background: white; color: var(--dark-berry); font-weight: 700; text-decoration: none; }
+.inquiry:hover { background: var(--pink); }
 .status { color: var(--dark-berry); margin-top: 5px; font-size: .95rem; }
 .preview { min-height: 160px; }
 .single-mode { margin-top: 12px; }
@@ -199,18 +201,16 @@ label.mic-card, .mic-later { cursor: pointer; }
   <details class="fold"><summary>두 가지 작업 가격</summary><div class="fold-body"><table aria-label="두 가지 작업 가격"><thead><tr><th scope="col">작업</th><th scope="col">40초 이내</th><th scope="col">10초당</th></tr></thead><tbody id="two-rates"></tbody></table></div></details>
   <details class="fold"><summary>한 가지 작업 가격</summary><div class="fold-body"><table aria-label="한 가지 작업 가격"><thead><tr><th scope="col">작업</th><th scope="col">40초 이내</th><th scope="col">10초당</th></tr></thead><tbody id="one-rates"></tbody></table><p class="help">믹스만 맡기실 분은 제 믹스 페이지에서 신청해 주세요.</p><p><a class="plain" href="https://artmug.kr/index.php?channel=view&amp;uid=62258" target="_top">유안 믹스 커미션 바로가기</a></p></div></details>
   <details class="fold"><summary>40초가 넘으면 얼마예요?</summary><div class="fold-body">
-    <p>기본 40초에 <strong>10초씩, 최대 5번</strong> 추가할 수 있어요.</p>
+    <p>기본 40초에 <strong>10초씩 두 번</strong>, 1분까지 추가할 수 있어요.</p>
     <dl class="rates-card">
       <div class="rate-line"><dt>40초 초과 ~ 50초</dt><dd>10초 1회 추가</dd></div>
       <div class="rate-line"><dt>50초 초과 ~ 60초</dt><dd>10초 2회 추가</dd></div>
-      <div class="rate-line"><dt>60초 초과 ~ 1분 10초</dt><dd>10초 3회 추가</dd></div>
-      <div class="rate-line"><dt>1분 10초 초과 ~ 1분 20초</dt><dd>10초 4회 추가</dd></div>
-      <div class="rate-line"><dt>1분 20초 초과 ~ 1분 30초</dt><dd>10초 5회 추가</dd></div>
-    </dl><p class="help">여러 곡을 맡기셔도 길이는 곡마다 따로 계산해요.</p>
+    </dl><p class="help">길이는 곡마다 따로 계산해요. 1분이 넘는 곡은 원하시는 구간을 적어 문의해 주세요 :)</p>
   </div></details>
   <details class="fold"><summary>빠른 마감도 가능한가요?</summary><div class="fold-body">
-    <table aria-label="한 곡 급행 추가금"><thead><tr><th scope="col">한 곡 기준</th><th scope="col">48시간 이내</th><th scope="col">24시간 이내</th></tr></thead><tbody id="rush-rates"></tbody></table>
-    <p class="help">급한 곡만 골라 주세요. 결제 전에 자료 준비 시각이랑 가능한 납품 시각을 먼저 맞춰 봐요!</p>
+    <p>약속한 시작 시각부터 <strong>48시간 또는 24시간 안에 1차본</strong>을 보내드려요.</p>
+    <table aria-label="1차본 기준 한 곡 급행 추가금"><thead><tr><th scope="col">한 곡 기준</th><th scope="col">48시간</th><th scope="col">24시간</th></tr></thead><tbody id="rush-rates"></tbody></table>
+    <p class="help">급한 곡만 골라 주세요. 가능한 일정은 결제 전에 함께 확인해요!</p>
   </div></details>
 </section>
 
@@ -258,15 +258,16 @@ label.mic-card, .mic-later { cursor: pointer; }
       <fieldset class="song">
         <legend>곡 정보</legend>
         <label class="tick pending-choice"><input class="pending" type="checkbox">곡은 아직 미정이에요</label>
-        <p class="help pending-help" hidden>곡명과 구간은 나중에 알려 주세요. 길이와 납품 속도는 지금 골라도 돼요.</p>
+        <p class="help pending-help" hidden>곡명과 구간은 나중에 알려 주세요. 길이와 마감 일정은 지금 골라도 돼요.</p>
         <label class="field song-title-field">곡명 · 원곡 링크<input class="song-name" type="text" placeholder="곡명이나 원곡 주소"></label>
-        <label class="field">완성 길이<select class="length"><option value="40">40초 이내</option><option value="50">50초 이내</option><option value="60">60초 이내</option><option value="70">1분 10초 이내</option><option value="80">1분 20초 이내</option><option value="90">1분 30초 이내</option></select></label>
+        <label class="field length-field">완성 길이<select class="length"><option value="40">40초 이내</option><option value="50">50초 이내</option><option value="60">60초 이내</option></select></label>
         <details class="compact clip"><summary>원곡에서 부른 구간 적기</summary><div class="fold-body"><div class="range-row">
           <label class="field">시작<input class="start" type="text" placeholder="0:42" autocomplete="off"></label>
           <label class="field">끝<input class="end" type="text" placeholder="1:22" autocomplete="off"></label>
         </div><p class="help">시작과 끝을 적으면 길이도 계산해요.</p></div></details>
-        <label class="field">납품 속도<select class="rush"><option value="normal">일반 일정</option><option value="h48">48시간 이내</option><option value="h24">24시간 이내</option></select></label>
-        <p class="help rush-help" hidden>급행은 결제 전에 납품 시각을 먼저 맞춰 주세요.</p>
+        <p class="help long-help" hidden>1분이 넘는 구간이에요. 이대로 복사해서 문의해 주세요 :)</p>
+        <label class="field">마감 일정<select class="rush"><option value="normal">일반 일정</option><option value="h48">48시간 이내 1차본</option><option value="h24">24시간 이내 1차본</option></select></label>
+        <p class="help rush-help" hidden>결제 전에 1차본을 받으실 시각을 먼저 맞춰요.</p>
         <div class="mic-box">
         <label class="field">마이크 소품<select class="mic"><option value="none">마이크 없이</option><option value="asset">마이크 에셋 고르기</option><option value="own">내 마이크 에셋 보내기</option></select></label>
         <p class="help mic-help" hidden></p>
@@ -294,7 +295,8 @@ label.mic-card, .mic-later { cursor: pointer; }
     </div>
     <div class="quote"><div class="quote-top"><b>예상 견적</b><output class="quote-total" id="total" aria-live="polite">35,000원</output></div><p class="breakdown" id="breakdown"></p></div>
     <button class="copy" id="copy" type="button">신청 내용 복사하기</button><p class="status" id="status" role="status"></p>
-    <p class="help">복사한 신청 양식을 아트머그 문의로 보내 주세요.</p>
+    <a class="inquiry" id="inquiry" href="https://artmug.kr/index.php?channel=view&amp;uid=62604#ankerQ" target="_top">아트머그 문의로 가기</a>
+    <p class="help">복사한 신청 양식을 문의창에 붙여 넣어 주세요.</p>
     <details class="compact" id="preview-box"><summary>복사될 내용 보기</summary><div class="fold-body"><textarea class="preview" id="preview" aria-label="복사될 신청 양식" rows="8" readonly></textarea></div></details>
   </div>
 </section>
@@ -307,7 +309,7 @@ label.mic-card, .mic-later { cursor: pointer; }
   </div></details>
   <details class="fold"><summary>얼마나 걸리나요? 수정도 되나요?</summary><div class="fold-body">
     <p>일반 1곡은 작업 시작 후 7일 이내예요. 여러 곡이면 곡마다 납품일을 정해요.</p>
-    <p>급행은 결제 전에 가능 여부와 시작·납품 시각을 맞춰요. 결제와 자료 전달이 끝나고 서로 정한 시작 시각부터 48시간 또는 24시간을 계산해요.</p>
+    <p>급행은 결제와 자료 전달을 마치고, 서로 정한 시작 시각부터 계산해요. <strong>48시간 또는 24시간 안에 1차본</strong>을 보내드려요. 수정본 일정은 피드백을 받은 뒤 안내해요.</p>
     <p>영상 1차본을 보신 뒤 <strong>간단 수정 1회</strong>가 포함돼요. 오탈자와 자막 싱크는 수정 횟수에서 빼고 고쳐드려요.</p>
     <p>재녹음, 믹스 수정, 재촬영은 추가 비용이 생길 수 있어요. 먼저 금액을 알려드리고 진행해요.</p>
   </div></details>
@@ -327,7 +329,7 @@ label.mic-card, .mic-later { cursor: pointer; }
     <p class="help">예약 취소 위약금은 결제액의 10%예요. 결제 전 상담에서 따로 안내하고 동의받은 경우에만 적용해요.</p>
     <ul class="refund-notes">
       <li><strong>작가 사정으로 중단</strong> · 전액 환불</li>
-      <li><strong>빠른 마감 지연</strong> · 해당 곡 급행료 전액 환불 후 작업 계속</li>
+      <li><strong>급행 1차본 지연</strong> · 해당 곡 급행료 전액 환불 후 작업 계속</li>
     </ul>
     <p class="help">법정 청약철회와 아트머그 공통 전액 환불 기준이 우선해요.</p>
   </div></details>
@@ -344,10 +346,11 @@ const rates = {
   e: { label: '편집', base: 16000, step: 2000, mix: false, shot: false, edit: true }
 };
 const prices = { bundle: 150000, returning: 30000, sample: 2000, private: 2000 };
+const maxQuoteMs = 60_000;
 const rushSpeeds = {
   normal: { label: '일반 일정', perService: 0 },
-  h48: { label: '48시간 이내', perService: 5000 },
-  h24: { label: '24시간 이내', perService: 10000 }
+  h48: { label: '48시간 이내 1차본', perService: 5000 },
+  h24: { label: '24시간 이내 1차본', perService: 10000 }
 };
 // 사진을 올린 뒤 각 마이크에 파일 경로 또는 이미지 URL을 적어 주세요.
 const microphonePhotos = { A: '', B: '', C: '', D: '', E: '', F: '', G: '', H: '', I: '' };
@@ -369,7 +372,7 @@ function songRange(start, end, band) {
   if (!Number.isFinite(a) || !Number.isFinite(b)) return { error: '0:42 또는 42처럼 적어 주세요.' };
   const ms = b - a;
   if (ms <= 0) return { error: '끝나는 시간이 시작보다 뒤여야 해요.' };
-  if (ms > 90000) return { error: '한 곡은 1분 30초까지 가능해요.' };
+  if (ms > maxQuoteMs) return { ms, exact: true, consult: true };
   return { ms, band: String(40 + 10 * extraUnits(ms)), exact: true };
 }
 
@@ -383,6 +386,7 @@ function rushFee(rate, speed) {
 }
 
 function quote(key, songs, returning, share) {
+  if (songs.some(song => song.ms > maxQuoteMs)) return null;
   const rate = rates[key];
   const bundle = key === 'all' && songs.length === 5;
   const unitPrice = key === 'all' && returning ? prices.returning : rate.base;
@@ -558,6 +562,8 @@ function init() {
       field('.clip').hidden = pending;
       field('.pending-help').hidden = !pending;
       const range = songRange(pending ? '' : start.value, pending ? '' : end.value, length.value);
+      field('.length-field').hidden = Boolean(range.consult);
+      field('.long-help').hidden = !range.consult;
       const name = pending ? '아직 미정이에요' : field('.song-name').value.trim() || '곡 미정';
       const mic = field('.mic'), micHelp = field('.mic-help');
       const offerMic = rate.shot && !pending;
@@ -569,7 +575,8 @@ function init() {
       const rush = field('.rush');
       for (const speed of ['h48', 'h24']) {
         const option = rush.querySelector('option[value=' + speed + ']');
-        const label = rushSpeeds[speed].label + ' (+' + won(rushFee(rate, speed)) + ')';
+        const fee = range.consult ? ' 희망' : ' (+' + won(rushFee(rate, speed)) + ')';
+        const label = rushSpeeds[speed].label + fee;
         if (option.textContent !== label) option.textContent = label;
       }
       field('.rush-help').hidden = rush.value === 'normal';
@@ -586,11 +593,12 @@ function init() {
         invalidSongs.push(number + '번 곡');
         return;
       }
-      length.value = range.band;
+      if (range.band) length.value = range.band;
       songs.push({ ms: range.ms, speed: rush.value });
       let clip = range.exact ? start.value.trim() + ' ~ ' + end.value.trim() + ' (' + range.ms / 1000 + '초)' : selectedLabel(length);
       const units = extraUnits(range.ms);
-      if (units) clip += ' · 10초 ' + units + '회 추가';
+      if (range.consult) clip += ' · 별도 문의';
+      else if (units) clip += ' · 10초 ' + units + '회 추가';
       clip += ' / ' + selectedLabel(rush);
       if (offerMic && quantity > 1) clip += ' / ' + micChoice(card);
       entries.push(number + '. ' + name + ' / ' + clip);
@@ -607,12 +615,18 @@ function init() {
 
     const q = quote(key, songs, returning, share.value);
     const title = bundle ? '올인원 5곡 묶음' : rate.label + ' ' + quantity + '곡' + (returning ? ' (단골가)' : '');
-    const items = [title + ' ' + won(q.base)];
-    if (q.units) items.push((quantity > 1 ? '곡별 합산 ' : '') + '10초 ' + q.units + '회 추가 +' + won(q.extra));
-    if (q.rush) items.push('급행 +' + won(q.rush));
-    if (q.privacy) items.push('완전 비공개 +' + won(q.privacy));
-    if (q.discount) items.push('샘플 공개 −' + won(q.discount));
-    el('total').textContent = won(q.total);
+    const estimate = q ? won(q.total) : '별도 문의';
+    const items = [];
+    if (q) {
+      items.push(title + ' ' + won(q.base));
+      if (q.units) items.push((quantity > 1 ? '곡별 합산 ' : '') + '10초 ' + q.units + '회 추가 +' + won(q.extra));
+      if (q.rush) items.push('급행 +' + won(q.rush));
+      if (q.privacy) items.push('완전 비공개 +' + won(q.privacy));
+      if (q.discount) items.push('샘플 공개 −' + won(q.discount));
+    } else {
+      items.push('1분을 넘는 곡이 있어요. 적어 주신 구간을 보고 전체 금액과 일정을 안내해 드려요.');
+    }
+    el('total').textContent = estimate;
     el('breakdown').textContent = items.join(' · ');
 
     const lines = ['[유안 커버 쇼츠 신청 양식]', '작업 구성　' + (group === 'all' ? '올인원 (믹스 + 촬영 + 편집)' : rate.label), '곡 수　' + quantity + '곡'];
@@ -625,7 +639,7 @@ function init() {
     lines.push('', '[곡과 구간]', ...entries, '', '준비할 파일　' + files,
       '희망 납품일　' + (el('due').value || '협의'), '포트폴리오　' + selectedLabel(share));
     if (share.value === 'public') lines.push('공개 활용 범위　' + shareDescriptions.public);
-    lines.push('요청 사항　' + (el('note').value.trim() || '없음'), '', '예상 견적　' + won(q.total), items.join(' / '));
+    lines.push('요청 사항　' + (el('note').value.trim() || '없음'), '', '예상 견적　' + estimate, items.join(' / '));
     el('preview').value = lines.join('\n');
   }
 
@@ -653,6 +667,11 @@ function init() {
 }
 
 function syncEmbed() {
+  const inquiry = document.getElementById('inquiry');
+  const mobileInquiry = 'https://artmug.kr/m/index.php?channel=qna&number=62604&n_name=%EC%9C%A0%EC%95%88';
+  if (navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) {
+    inquiry.href = mobileInquiry;
+  }
   if (window.parent === window) return;
   const allowed = new Set(['https://artmug.kr', 'https://www.artmug.kr', 'https://m.artmug.kr']);
   const links = Array.from(document.querySelectorAll('.hero nav a[href^="#"]'), link => ({
@@ -694,6 +713,10 @@ function syncEmbed() {
       if (page.origin !== event.origin || page.searchParams.get('channel') !== 'view') return;
       parentOrigin = event.origin;
       hostScroll = data.jump === true;
+      if (page.searchParams.get('uid') === '62604') {
+        page.hash = 'ankerQ';
+        inquiry.href = page.pathname.startsWith('/m/') || page.hostname === 'm.artmug.kr' ? mobileInquiry : page.href;
+      }
       for (const { link, section } of links) {
         page.hash = 'yuan-shorts-' + section.id;
         if (link.href !== page.href) link.href = page.href;
