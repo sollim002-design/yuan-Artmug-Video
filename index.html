@@ -92,6 +92,9 @@ th, td { padding: 7px 3px; text-align: right; border-bottom: 1px solid #f3e6eb; 
 thead th { color: var(--muted); font-size: .87rem; }
 th:first-child { text-align: left; font-weight: 650; }
 tbody tr:last-child > * { border-bottom: 0; }
+.refund-table td { color: var(--dark-berry); font-weight: 750; white-space: nowrap; }
+.refund-notes { list-style: none; margin: 12px 0 0; padding: 8px 0 0; border-top: 1px dashed var(--line); font-size: .94rem; }
+.refund-notes li + li { margin-top: 3px; }
 .order-card { padding: clamp(14px, 4vw, 20px); border: 1px solid #e4c4cf; border-radius: 18px; background: #fffdfd; }
 #order, #price { scroll-margin-top: 10px; }
 .section-head p { margin-top: 3px; color: var(--muted); }
@@ -176,7 +179,7 @@ label.mic-card, .mic-later { cursor: pointer; }
     <p>믹스와 촬영은 제가 하고, 영상은 Mr. SolLim님과 함께 만들어요 :)</p>
     <dl class="facts">
       <div><dt>모델</dt><dd>Live2D(라투디) · 3D</dd></div>
-      <div><dt>사용 앱</dt><dd>VTube Studio · iFacialMocap</dd></div>
+      <div><dt>트래킹</dt><dd>VTube Studio · iFacialMocap</dd></div>
       <div><dt>휴대폰</dt><dd>iPhone 16 Pro Max</dd></div>
     </dl>
     <details class="compact"><summary>마이크도 고를 수 있나요?</summary><div class="fold-body"><p>마이크 없이 찍어도 좋아요! 쓰고 싶은 마이크가 있으면 에셋을 보내 주세요.</p><p>사용할 수 있는 마이크 에셋을 모아 뒀어요. 마음에 드는 게 있으면 신청할 때 골라 주세요 :)</p><div class="mic-grid" id="mic-preview" aria-label="촬영용 마이크 에셋 A부터 I"></div></div></details>
@@ -314,18 +317,19 @@ label.mic-card, .mic-later { cursor: pointer; }
     <p><strong>올인원</strong>은 공개 샘플 사용에 동의하시면 <strong>주문당 2,000원 할인</strong>해요. 주문하신 완성본을 아트머그, SNS, 영상 채널 등에 포트폴리오와 홍보 샘플로 자유롭게 사용할 수 있어요.</p>
   </div></details>
   <details class="fold"><summary>취소하면 얼마나 돌려받나요?</summary><div class="fold-body">
-    <p><strong>제 사정으로 작업을 진행하기 어려우면 100% 환불해요.</strong></p>
-    <p>단순 변심은 아래 기준으로 곡마다 계산해요.</p>
-    <table aria-label="단순 변심 시 곡별 환불률"><thead><tr><th scope="col">작업 진행률</th><th scope="col">환불률</th></tr></thead><tbody>
-      <tr><th scope="row">작업 시작 전</th><td>100%</td></tr>
-      <tr><th scope="row">작업 시작 후 30% 이하</th><td>90%</td></tr>
-      <tr><th scope="row">31%~60%</th><td>60%</td></tr>
-      <tr><th scope="row">61% 이상 · 1차본 전달 전</th><td>30%</td></tr>
-      <tr><th scope="row">1차본 전달 후</th><td>0%</td></tr>
+    <table class="refund-table" aria-label="단순 변심 시 곡별 환불률"><thead><tr><th scope="col">단순 변심으로 취소할 때</th><th scope="col">곡별 환불률</th></tr></thead><tbody>
+      <tr><th scope="row">예약 확정 전</th><td>100%</td></tr>
+      <tr><th scope="row">예약 확정 후 · 작업 전</th><td>90%</td></tr>
+      <tr><th scope="row">작업 1%~30%</th><td>50%</td></tr>
+      <tr><th scope="row">작업 31% 이상 · 1차본 전달 전</th><td>20%</td></tr>
+      <tr><th scope="row">전체 구간 1차본 전달 후</th><td>환불 불가</td></tr>
     </tbody></table>
-    <p class="help">1차본은 신청하신 작업을 모두 담은 전체 구간의 확인본이에요.</p>
-    <p>약속한 빠른 마감 시각을 넘기면 해당 곡의 <strong>급행료 전액을 환불</strong>하고 작업을 이어가요.</p>
-    <p class="help">아트머그 공통 전액 환불 요건과 법에서 보장하는 청약철회 사유는 우선 적용돼요.</p>
+    <p class="help">예약 취소 위약금은 결제액의 10%예요. 결제 전 상담에서 따로 안내하고 동의받은 경우에만 적용해요.</p>
+    <ul class="refund-notes">
+      <li><strong>작가 사정으로 중단</strong> · 전액 환불</li>
+      <li><strong>빠른 마감 지연</strong> · 해당 곡 급행료 전액 환불 후 작업 계속</li>
+    </ul>
+    <p class="help">법정 청약철회와 아트머그 공통 전액 환불 기준이 우선해요.</p>
   </div></details>
 </section>
 </main>
